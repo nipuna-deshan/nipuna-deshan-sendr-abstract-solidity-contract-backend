@@ -1,0 +1,1380 @@
+{
+  "address": "0x157065706ed8D2c8A89311d8fC38615be236e160",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "FailedDeployment",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "FeeWithdrawalFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InitializationFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "balance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "needed",
+          "type": "uint256"
+        }
+      ],
+      "name": "InsufficientBalance",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "provided",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "required",
+          "type": "uint256"
+        }
+      ],
+      "name": "InsufficientDeploymentFee",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidDeploymentParameters",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidInitialization",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoFeesToWithdraw",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotInitializing",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RefundFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TokenMintingFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Unauthorized",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "virtualEth",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "bondingTarget",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "minContribution",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint24",
+          "name": "poolFee",
+          "type": "uint24"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint24",
+          "name": "sellAdminFee",
+          "type": "uint24"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint24",
+          "name": "sellOwnerFee",
+          "type": "uint24"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "isAdminFeeEnabled",
+          "type": "bool"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "isCreatorFeeEnabled",
+          "type": "bool"
+        }
+      ],
+      "name": "BondingCurveSettingsUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "bondingCurveAddress",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "tokenAddress",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "tokenMetadataURL",
+          "type": "string"
+        }
+      ],
+      "name": "BondingCurveSystemDeployed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "oldFee",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newFee",
+          "type": "uint256"
+        }
+      ],
+      "name": "DeploymentFeeUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "FeesWithdrawn",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "version",
+          "type": "uint64"
+        }
+      ],
+      "name": "Initialized",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferStarted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "acceptOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "tokenMetadataURL",
+          "type": "string"
+        }
+      ],
+      "name": "deployBondingCurveSystem",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "tokenAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "bondingCurveAddress",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        }
+      ],
+      "name": "getBondingCurveForToken",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getBondingCurveImplementation",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getBondingCurveSettings",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "virtualEth",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "bondingTarget",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "minContribution",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint24",
+              "name": "poolFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "sellAdminFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "sellOwnerFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "buyFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "graduateFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "address",
+              "name": "uniswapV3Factory",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "positionManager",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "weth",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "feeTo",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "creatorFee",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "adminFee",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "isAdminFeeEnabled",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "isCreatorFeeEnabled",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct IFactory.BondingCurveSettings",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getDeploymentFee",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getLockContract",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "bondingCurve",
+          "type": "address"
+        }
+      ],
+      "name": "getTokenForBondingCurve",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getTokenImplementation",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "factoryFees",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "tokenImpl",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "bondingCurveImpl",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "lockContractAddr",
+          "type": "address"
+        },
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "virtualEth",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "bondingTarget",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "minContribution",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint24",
+              "name": "poolFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "sellAdminFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "sellOwnerFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "buyFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "graduateFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "address",
+              "name": "uniswapV3Factory",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "positionManager",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "weth",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "feeTo",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "creatorFee",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "adminFee",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "isAdminFeeEnabled",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "isCreatorFeeEnabled",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct IFactory.BondingCurveSettings",
+          "name": "initialSettings",
+          "type": "tuple"
+        }
+      ],
+      "name": "initialize",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingOwner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "virtualEth",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "bondingTarget",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "minContribution",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint24",
+              "name": "poolFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "sellAdminFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "sellOwnerFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "buyFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "uint24",
+              "name": "graduateFee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "address",
+              "name": "uniswapV3Factory",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "positionManager",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "weth",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "feeTo",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "creatorFee",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "adminFee",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "isAdminFeeEnabled",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "isCreatorFeeEnabled",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct IFactory.BondingCurveSettings",
+          "name": "newSettings",
+          "type": "tuple"
+        }
+      ],
+      "name": "updateBondingCurveSettings",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newFee",
+          "type": "uint256"
+        }
+      ],
+      "name": "updateDeploymentFee",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        }
+      ],
+      "name": "withdrawFees",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "stateMutability": "payable",
+      "type": "receive"
+    }
+  ],
+  "transactionHash": "0xb2aec0881b5f55b60953393b93aa1b6c619c2dc40fb5e223eccef3d54f8a0d9d",
+  "receipt": {
+    "to": null,
+    "from": "0x28Cf1cBCe5b8A8799D1876Fb715feA40C07bddef",
+    "contractAddress": "0x157065706ed8D2c8A89311d8fC38615be236e160",
+    "transactionIndex": 0,
+    "gasUsed": "187674",
+    "logsBloom": "0x00000000010410000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000008000040000000000000000000000000000100080000000000000000000000000000000000000000000000000000000010000000000000000000000000000004000000000000000100000000000000000020000000000000000000100000000000800000000000000000000000002080010000000000000002008000000000000000000000000000000100000008004000000000000000000000000000000000000000000000000000000000000000000000004000",
+    "blockHash": "0x294b5ee83574189c27fb169fac4ebc9f4fdefa584a7995c46000f89cdd48938c",
+    "transactionHash": "0xb2aec0881b5f55b60953393b93aa1b6c619c2dc40fb5e223eccef3d54f8a0d9d",
+    "logs": [
+      {
+        "transactionIndex": 0,
+        "blockNumber": 14582169,
+        "transactionHash": "0xb2aec0881b5f55b60953393b93aa1b6c619c2dc40fb5e223eccef3d54f8a0d9d",
+        "address": "0x000000000000000000000000000000000000800A",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x00000000000000000000000028cf1cbce5b8a8799d1876fb715fea40c07bddef",
+          "0x0000000000000000000000000000000000000000000000000000000000008001"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000ffff0c37ad1e",
+        "logIndex": 0,
+        "blockHash": "0x294b5ee83574189c27fb169fac4ebc9f4fdefa584a7995c46000f89cdd48938c"
+      },
+      {
+        "transactionIndex": 0,
+        "blockNumber": 14582169,
+        "transactionHash": "0xb2aec0881b5f55b60953393b93aa1b6c619c2dc40fb5e223eccef3d54f8a0d9d",
+        "address": "0x000000000000000000000000000000000000800A",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x0000000000000000000000000000000000000000000000000000000000008001",
+          "0x00000000000000000000000028cf1cbce5b8a8799d1876fb715fea40c07bddef"
+        ],
+        "data": "0x000000000000000000000000000000000000000000000000000035ba44ef3d9e",
+        "logIndex": 1,
+        "blockHash": "0x294b5ee83574189c27fb169fac4ebc9f4fdefa584a7995c46000f89cdd48938c"
+      },
+      {
+        "transactionIndex": 0,
+        "blockNumber": 14582169,
+        "transactionHash": "0xb2aec0881b5f55b60953393b93aa1b6c619c2dc40fb5e223eccef3d54f8a0d9d",
+        "address": "0x0000000000000000000000000000000000008006",
+        "topics": [
+          "0x290afdae231a3fc0bbae8b1af63698b0a1d79b21ad17df0342dfb952fe74f8e5",
+          "0x00000000000000000000000028cf1cbce5b8a8799d1876fb715fea40c07bddef",
+          "0x0200182990c2d98024c6e5f580c19a2807cfdfb121ae3e3788b23ad162880ed2",
+          "0x000000000000000000000000157065706ed8d2c8a89311d8fc38615be236e160"
+        ],
+        "data": "0x",
+        "logIndex": 2,
+        "blockHash": "0x294b5ee83574189c27fb169fac4ebc9f4fdefa584a7995c46000f89cdd48938c"
+      },
+      {
+        "transactionIndex": 0,
+        "blockNumber": 14582169,
+        "transactionHash": "0xb2aec0881b5f55b60953393b93aa1b6c619c2dc40fb5e223eccef3d54f8a0d9d",
+        "address": "0x000000000000000000000000000000000000800A",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x0000000000000000000000000000000000000000000000000000000000008001",
+          "0x00000000000000000000000028cf1cbce5b8a8799d1876fb715fea40c07bddef"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000c6005f3af900",
+        "logIndex": 3,
+        "blockHash": "0x294b5ee83574189c27fb169fac4ebc9f4fdefa584a7995c46000f89cdd48938c"
+      }
+    ],
+    "blockNumber": 14582169,
+    "cumulativeGasUsed": "0",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "4cb3d0701bfdca32f538f9dde85e0a15",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"FailedDeployment\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"FeeWithdrawalFailed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InitializationFailed\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"balance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"needed\",\"type\":\"uint256\"}],\"name\":\"InsufficientBalance\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"provided\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"required\",\"type\":\"uint256\"}],\"name\":\"InsufficientDeploymentFee\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidDeploymentParameters\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidInitialization\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NoFeesToWithdraw\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotInitializing\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ReentrancyGuardReentrantCall\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"RefundFailed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TokenMintingFailed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"Unauthorized\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ZeroAddress\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"virtualEth\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"bondingTarget\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"minContribution\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint24\",\"name\":\"poolFee\",\"type\":\"uint24\"},{\"indexed\":false,\"internalType\":\"uint24\",\"name\":\"sellAdminFee\",\"type\":\"uint24\"},{\"indexed\":false,\"internalType\":\"uint24\",\"name\":\"sellOwnerFee\",\"type\":\"uint24\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"isAdminFeeEnabled\",\"type\":\"bool\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"isCreatorFeeEnabled\",\"type\":\"bool\"}],\"name\":\"BondingCurveSettingsUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"bondingCurveAddress\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"tokenAddress\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"name\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"symbol\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"tokenMetadataURL\",\"type\":\"string\"}],\"name\":\"BondingCurveSystemDeployed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"oldFee\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newFee\",\"type\":\"uint256\"}],\"name\":\"DeploymentFeeUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"FeesWithdrawn\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint64\",\"name\":\"version\",\"type\":\"uint64\"}],\"name\":\"Initialized\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferStarted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"name\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"symbol\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"tokenMetadataURL\",\"type\":\"string\"}],\"name\":\"deployBondingCurveSystem\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"tokenAddress\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"bondingCurveAddress\",\"type\":\"address\"}],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"token\",\"type\":\"address\"}],\"name\":\"getBondingCurveForToken\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getBondingCurveImplementation\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getBondingCurveSettings\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"virtualEth\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"bondingTarget\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"minContribution\",\"type\":\"uint256\"},{\"internalType\":\"uint24\",\"name\":\"poolFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"sellAdminFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"sellOwnerFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"buyFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"graduateFee\",\"type\":\"uint24\"},{\"internalType\":\"address\",\"name\":\"uniswapV3Factory\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"positionManager\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"weth\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"feeTo\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"creatorFee\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"adminFee\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isAdminFeeEnabled\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"isCreatorFeeEnabled\",\"type\":\"bool\"}],\"internalType\":\"struct IFactory.BondingCurveSettings\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getDeploymentFee\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getLockContract\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"bondingCurve\",\"type\":\"address\"}],\"name\":\"getTokenForBondingCurve\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getTokenImplementation\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"factoryFees\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"tokenImpl\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"bondingCurveImpl\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"lockContractAddr\",\"type\":\"address\"},{\"components\":[{\"internalType\":\"uint256\",\"name\":\"virtualEth\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"bondingTarget\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"minContribution\",\"type\":\"uint256\"},{\"internalType\":\"uint24\",\"name\":\"poolFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"sellAdminFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"sellOwnerFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"buyFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"graduateFee\",\"type\":\"uint24\"},{\"internalType\":\"address\",\"name\":\"uniswapV3Factory\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"positionManager\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"weth\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"feeTo\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"creatorFee\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"adminFee\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isAdminFeeEnabled\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"isCreatorFeeEnabled\",\"type\":\"bool\"}],\"internalType\":\"struct IFactory.BondingCurveSettings\",\"name\":\"initialSettings\",\"type\":\"tuple\"}],\"name\":\"initialize\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingOwner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"virtualEth\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"bondingTarget\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"minContribution\",\"type\":\"uint256\"},{\"internalType\":\"uint24\",\"name\":\"poolFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"sellAdminFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"sellOwnerFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"buyFee\",\"type\":\"uint24\"},{\"internalType\":\"uint24\",\"name\":\"graduateFee\",\"type\":\"uint24\"},{\"internalType\":\"address\",\"name\":\"uniswapV3Factory\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"positionManager\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"weth\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"feeTo\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"creatorFee\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"adminFee\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isAdminFeeEnabled\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"isCreatorFeeEnabled\",\"type\":\"bool\"}],\"internalType\":\"struct IFactory.BondingCurveSettings\",\"name\":\"newSettings\",\"type\":\"tuple\"}],\"name\":\"updateBondingCurveSettings\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"newFee\",\"type\":\"uint256\"}],\"name\":\"updateDeploymentFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"}],\"name\":\"withdrawFees\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"stateMutability\":\"payable\",\"type\":\"receive\"}],\"devdoc\":{\"details\":\"Implements minimal proxy pattern for gas-efficient deployment\",\"errors\":{\"FailedDeployment()\":[{\"details\":\"The deployment failed.\"}],\"InsufficientBalance(uint256,uint256)\":[{\"details\":\"The ETH balance of the account is not enough to perform the operation.\"}],\"InsufficientDeploymentFee(uint256,uint256)\":[{\"params\":{\"provided\":\"The amount of ETH provided\",\"required\":\"The required deployment fee\"}}],\"InvalidInitialization()\":[{\"details\":\"The contract is already initialized.\"}],\"NotInitializing()\":[{\"details\":\"The contract is not initializing.\"}],\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}],\"ReentrancyGuardReentrantCall()\":[{\"details\":\"Unauthorized reentrant call.\"}]},\"events\":{\"BondingCurveSystemDeployed(address,address,address,string,string,string)\":{\"params\":{\"bondingCurveAddress\":\"The address of the deployed bonding curve\",\"name\":\"Token name\",\"owner\":\"The address that will own both contracts\",\"symbol\":\"Token symbol\",\"tokenAddress\":\"The address of the deployed token\",\"tokenMetadataURL\":\"URL for token metadata\"}},\"DeploymentFeeUpdated(uint256,uint256)\":{\"params\":{\"newFee\":\"New fee amount\",\"oldFee\":\"Previous fee amount\"}},\"FeesWithdrawn(address,uint256)\":{\"params\":{\"amount\":\"Amount withdrawn\",\"recipient\":\"Address receiving the fees\"}},\"Initialized(uint64)\":{\"details\":\"Triggered when the contract has been initialized or reinitialized.\"}},\"kind\":\"dev\",\"methods\":{\"acceptOwnership()\":{\"details\":\"The new owner accepts the ownership transfer.\"},\"constructor\":{\"details\":\"Constructor is disabled since this contract is meant to be used behind a proxy\"},\"deployBondingCurveSystem(string,string,string)\":{\"params\":{\"name\":\"Token name\",\"symbol\":\"Token symbol\",\"tokenMetadataURL\":\"URL for token metadata\"},\"returns\":{\"bondingCurveAddress\":\"Address of the deployed bonding curve\",\"tokenAddress\":\"Address of the deployed token contract\"}},\"getBondingCurveForToken(address)\":{\"params\":{\"token\":\"The token address to query\"},\"returns\":{\"_0\":\"The associated bonding curve address\"}},\"getBondingCurveImplementation()\":{\"returns\":{\"_0\":\"Address of the bonding curve implementation contract\"}},\"getDeploymentFee()\":{\"returns\":{\"_0\":\"Current fee amount in wei\"}},\"getLockContract()\":{\"returns\":{\"_0\":\"Address of the LP NFT lock contract\"}},\"getTokenForBondingCurve(address)\":{\"params\":{\"bondingCurve\":\"The bonding curve address to query\"},\"returns\":{\"_0\":\"The associated token address\"}},\"getTokenImplementation()\":{\"returns\":{\"_0\":\"Address of the token implementation contract\"}},\"initialize(uint256,address,address,address,address,(uint256,uint256,uint256,uint24,uint24,uint24,uint24,uint24,address,address,address,address,uint256,uint256,bool,bool))\":{\"params\":{\"bondingCurveImpl\":\"Address of the bonding curve implementation\",\"lockContract\":\"Address of the LP NFT lock contract\",\"owner\":\"Address that will own the factory\",\"tokenImpl\":\"Address of the token implementation\"}},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"pendingOwner()\":{\"details\":\"Returns the address of the pending owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner. Setting `newOwner` to the zero address is allowed; this can be used to cancel an initiated ownership transfer.\"},\"updateDeploymentFee(uint256)\":{\"params\":{\"newFee\":\"New fee amount in wei\"}},\"withdrawFees(address)\":{\"params\":{\"recipient\":\"Address to receive the fees\"}}},\"title\":\"Factory\",\"version\":1},\"userdoc\":{\"errors\":{\"InitializationFailed()\":[{\"notice\":\"Thrown when initialization fails\"}],\"InsufficientDeploymentFee(uint256,uint256)\":[{\"notice\":\"Thrown when deployment fee is insufficient\"}],\"InvalidDeploymentParameters()\":[{\"notice\":\"Thrown when deployment parameters are invalid\"}],\"RefundFailed()\":[{\"notice\":\"Thrown when deployment extra fees refund fails\"}],\"TokenMintingFailed()\":[{\"notice\":\"Thrown when deployment minting fails\"}],\"Unauthorized()\":[{\"notice\":\"Thrown when caller is not authorized\"}],\"ZeroAddress()\":[{\"notice\":\"Thrown when an address parameter is zero\"}]},\"events\":{\"BondingCurveSystemDeployed(address,address,address,string,string,string)\":{\"notice\":\"Emitted when a new bonding curve system is deployed\"},\"DeploymentFeeUpdated(uint256,uint256)\":{\"notice\":\"Emitted when deployment fee is updated\"},\"FeesWithdrawn(address,uint256)\":{\"notice\":\"Emitted when fees are withdrawn\"}},\"kind\":\"user\",\"methods\":{\"deployBondingCurveSystem(string,string,string)\":{\"notice\":\"Deploy a complete bonding curve system (token + bonding curve)\"},\"getBondingCurveForToken(address)\":{\"notice\":\"Get the bonding curve address associated with a token\"},\"getBondingCurveImplementation()\":{\"notice\":\"Get the bonding curve implementation address\"},\"getDeploymentFee()\":{\"notice\":\"Get the current deployment fee\"},\"getLockContract()\":{\"notice\":\"Get the LP NFT lock contract address\"},\"getTokenForBondingCurve(address)\":{\"notice\":\"Get the token address associated with a bonding curve\"},\"getTokenImplementation()\":{\"notice\":\"Get the token implementation address\"},\"initialize(uint256,address,address,address,address,(uint256,uint256,uint256,uint24,uint24,uint24,uint24,uint24,address,address,address,address,uint256,uint256,bool,bool))\":{\"notice\":\"Initialize the factory contract\"},\"updateDeploymentFee(uint256)\":{\"notice\":\"Update the deployment fee\"},\"withdrawFees(address)\":{\"notice\":\"Withdraw collected fees\"}},\"notice\":\"Factory contract for deploying bonding curve systems\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/Factory.sol\":\"Factory\"},\"evmVersion\":\"paris\",\"libraries\":{\":__CACHE_BREAKER__\":\"0x00000000d41867734bbee4c6863d9255b2b06ac1\"},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.1.0) (access/Ownable2Step.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {OwnableUpgradeable} from \\\"./OwnableUpgradeable.sol\\\";\\nimport {Initializable} from \\\"../proxy/utils/Initializable.sol\\\";\\n\\n/**\\n * @dev Contract module which provides access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * This extension of the {Ownable} contract includes a two-step mechanism to transfer\\n * ownership, where the new owner must call {acceptOwnership} in order to replace the\\n * old one. This can help prevent common mistakes, such as transfers of ownership to\\n * incorrect accounts, or to contracts that are unable to interact with the\\n * permission system.\\n *\\n * The initial owner is specified at deployment time in the constructor for `Ownable`. This\\n * can later be changed with {transferOwnership} and {acceptOwnership}.\\n *\\n * This module is used through inheritance. It will make available all functions\\n * from parent (Ownable).\\n */\\nabstract contract Ownable2StepUpgradeable is Initializable, OwnableUpgradeable {\\n    /// @custom:storage-location erc7201:openzeppelin.storage.Ownable2Step\\n    struct Ownable2StepStorage {\\n        address _pendingOwner;\\n    }\\n\\n    // keccak256(abi.encode(uint256(keccak256(\\\"openzeppelin.storage.Ownable2Step\\\")) - 1)) & ~bytes32(uint256(0xff))\\n    bytes32 private constant Ownable2StepStorageLocation = 0x237e158222e3e6968b72b9db0d8043aacf074ad9f650f0d1606b4d82ee432c00;\\n\\n    function _getOwnable2StepStorage() private pure returns (Ownable2StepStorage storage $) {\\n        assembly {\\n            $.slot := Ownable2StepStorageLocation\\n        }\\n    }\\n\\n    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);\\n\\n    function __Ownable2Step_init() internal onlyInitializing {\\n    }\\n\\n    function __Ownable2Step_init_unchained() internal onlyInitializing {\\n    }\\n    /**\\n     * @dev Returns the address of the pending owner.\\n     */\\n    function pendingOwner() public view virtual returns (address) {\\n        Ownable2StepStorage storage $ = _getOwnable2StepStorage();\\n        return $._pendingOwner;\\n    }\\n\\n    /**\\n     * @dev Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one.\\n     * Can only be called by the current owner.\\n     *\\n     * Setting `newOwner` to the zero address is allowed; this can be used to cancel an initiated ownership transfer.\\n     */\\n    function transferOwnership(address newOwner) public virtual override onlyOwner {\\n        Ownable2StepStorage storage $ = _getOwnable2StepStorage();\\n        $._pendingOwner = newOwner;\\n        emit OwnershipTransferStarted(owner(), newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`) and deletes any pending owner.\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual override {\\n        Ownable2StepStorage storage $ = _getOwnable2StepStorage();\\n        delete $._pendingOwner;\\n        super._transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev The new owner accepts the ownership transfer.\\n     */\\n    function acceptOwnership() public virtual {\\n        address sender = _msgSender();\\n        if (pendingOwner() != sender) {\\n            revert OwnableUnauthorizedAccount(sender);\\n        }\\n        _transferOwnership(sender);\\n    }\\n}\\n\",\"keccak256\":\"0xe9570c90b688339474e80090b0cdf0b2c85c25aa28cc6044d489dda9efc2c716\",\"license\":\"MIT\"},\"@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {ContextUpgradeable} from \\\"../utils/ContextUpgradeable.sol\\\";\\nimport {Initializable} from \\\"../proxy/utils/Initializable.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract OwnableUpgradeable is Initializable, ContextUpgradeable {\\n    /// @custom:storage-location erc7201:openzeppelin.storage.Ownable\\n    struct OwnableStorage {\\n        address _owner;\\n    }\\n\\n    // keccak256(abi.encode(uint256(keccak256(\\\"openzeppelin.storage.Ownable\\\")) - 1)) & ~bytes32(uint256(0xff))\\n    bytes32 private constant OwnableStorageLocation = 0x9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c199300;\\n\\n    function _getOwnableStorage() private pure returns (OwnableStorage storage $) {\\n        assembly {\\n            $.slot := OwnableStorageLocation\\n        }\\n    }\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    function __Ownable_init(address initialOwner) internal onlyInitializing {\\n        __Ownable_init_unchained(initialOwner);\\n    }\\n\\n    function __Ownable_init_unchained(address initialOwner) internal onlyInitializing {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        OwnableStorage storage $ = _getOwnableStorage();\\n        return $._owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        OwnableStorage storage $ = _getOwnableStorage();\\n        address oldOwner = $._owner;\\n        $._owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xc163fcf9bb10138631a9ba5564df1fa25db9adff73bd9ee868a8ae1858fe093a\",\"license\":\"MIT\"},\"@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.3.0) (proxy/utils/Initializable.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev This is a base contract to aid in writing upgradeable contracts, or any kind of contract that will be deployed\\n * behind a proxy. Since proxied contracts do not make use of a constructor, it's common to move constructor logic to an\\n * external initializer function, usually called `initialize`. It then becomes necessary to protect this initializer\\n * function so it can only be called once. The {initializer} modifier provided by this contract will have this effect.\\n *\\n * The initialization functions use a version number. Once a version number is used, it is consumed and cannot be\\n * reused. This mechanism prevents re-execution of each \\\"step\\\" but allows the creation of new initialization steps in\\n * case an upgrade adds a module that needs to be initialized.\\n *\\n * For example:\\n *\\n * [.hljs-theme-light.nopadding]\\n * ```solidity\\n * contract MyToken is ERC20Upgradeable {\\n *     function initialize() initializer public {\\n *         __ERC20_init(\\\"MyToken\\\", \\\"MTK\\\");\\n *     }\\n * }\\n *\\n * contract MyTokenV2 is MyToken, ERC20PermitUpgradeable {\\n *     function initializeV2() reinitializer(2) public {\\n *         __ERC20Permit_init(\\\"MyToken\\\");\\n *     }\\n * }\\n * ```\\n *\\n * TIP: To avoid leaving the proxy in an uninitialized state, the initializer function should be called as early as\\n * possible by providing the encoded function call as the `_data` argument to {ERC1967Proxy-constructor}.\\n *\\n * CAUTION: When used with inheritance, manual care must be taken to not invoke a parent initializer twice, or to ensure\\n * that all initializers are idempotent. This is not verified automatically as constructors are by Solidity.\\n *\\n * [CAUTION]\\n * ====\\n * Avoid leaving a contract uninitialized.\\n *\\n * An uninitialized contract can be taken over by an attacker. This applies to both a proxy and its implementation\\n * contract, which may impact the proxy. To prevent the implementation contract from being used, you should invoke\\n * the {_disableInitializers} function in the constructor to automatically lock it when it is deployed:\\n *\\n * [.hljs-theme-light.nopadding]\\n * ```\\n * /// @custom:oz-upgrades-unsafe-allow constructor\\n * constructor() {\\n *     _disableInitializers();\\n * }\\n * ```\\n * ====\\n */\\nabstract contract Initializable {\\n    /**\\n     * @dev Storage of the initializable contract.\\n     *\\n     * It's implemented on a custom ERC-7201 namespace to reduce the risk of storage collisions\\n     * when using with upgradeable contracts.\\n     *\\n     * @custom:storage-location erc7201:openzeppelin.storage.Initializable\\n     */\\n    struct InitializableStorage {\\n        /**\\n         * @dev Indicates that the contract has been initialized.\\n         */\\n        uint64 _initialized;\\n        /**\\n         * @dev Indicates that the contract is in the process of being initialized.\\n         */\\n        bool _initializing;\\n    }\\n\\n    // keccak256(abi.encode(uint256(keccak256(\\\"openzeppelin.storage.Initializable\\\")) - 1)) & ~bytes32(uint256(0xff))\\n    bytes32 private constant INITIALIZABLE_STORAGE = 0xf0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a00;\\n\\n    /**\\n     * @dev The contract is already initialized.\\n     */\\n    error InvalidInitialization();\\n\\n    /**\\n     * @dev The contract is not initializing.\\n     */\\n    error NotInitializing();\\n\\n    /**\\n     * @dev Triggered when the contract has been initialized or reinitialized.\\n     */\\n    event Initialized(uint64 version);\\n\\n    /**\\n     * @dev A modifier that defines a protected initializer function that can be invoked at most once. In its scope,\\n     * `onlyInitializing` functions can be used to initialize parent contracts.\\n     *\\n     * Similar to `reinitializer(1)`, except that in the context of a constructor an `initializer` may be invoked any\\n     * number of times. This behavior in the constructor can be useful during testing and is not expected to be used in\\n     * production.\\n     *\\n     * Emits an {Initialized} event.\\n     */\\n    modifier initializer() {\\n        // solhint-disable-next-line var-name-mixedcase\\n        InitializableStorage storage $ = _getInitializableStorage();\\n\\n        // Cache values to avoid duplicated sloads\\n        bool isTopLevelCall = !$._initializing;\\n        uint64 initialized = $._initialized;\\n\\n        // Allowed calls:\\n        // - initialSetup: the contract is not in the initializing state and no previous version was\\n        //                 initialized\\n        // - construction: the contract is initialized at version 1 (no reinitialization) and the\\n        //                 current contract is just being deployed\\n        bool initialSetup = initialized == 0 && isTopLevelCall;\\n        bool construction = initialized == 1 && address(this).code.length == 0;\\n\\n        if (!initialSetup && !construction) {\\n            revert InvalidInitialization();\\n        }\\n        $._initialized = 1;\\n        if (isTopLevelCall) {\\n            $._initializing = true;\\n        }\\n        _;\\n        if (isTopLevelCall) {\\n            $._initializing = false;\\n            emit Initialized(1);\\n        }\\n    }\\n\\n    /**\\n     * @dev A modifier that defines a protected reinitializer function that can be invoked at most once, and only if the\\n     * contract hasn't been initialized to a greater version before. In its scope, `onlyInitializing` functions can be\\n     * used to initialize parent contracts.\\n     *\\n     * A reinitializer may be used after the original initialization step. This is essential to configure modules that\\n     * are added through upgrades and that require initialization.\\n     *\\n     * When `version` is 1, this modifier is similar to `initializer`, except that functions marked with `reinitializer`\\n     * cannot be nested. If one is invoked in the context of another, execution will revert.\\n     *\\n     * Note that versions can jump in increments greater than 1; this implies that if multiple reinitializers coexist in\\n     * a contract, executing them in the right order is up to the developer or operator.\\n     *\\n     * WARNING: Setting the version to 2**64 - 1 will prevent any future reinitialization.\\n     *\\n     * Emits an {Initialized} event.\\n     */\\n    modifier reinitializer(uint64 version) {\\n        // solhint-disable-next-line var-name-mixedcase\\n        InitializableStorage storage $ = _getInitializableStorage();\\n\\n        if ($._initializing || $._initialized >= version) {\\n            revert InvalidInitialization();\\n        }\\n        $._initialized = version;\\n        $._initializing = true;\\n        _;\\n        $._initializing = false;\\n        emit Initialized(version);\\n    }\\n\\n    /**\\n     * @dev Modifier to protect an initialization function so that it can only be invoked by functions with the\\n     * {initializer} and {reinitializer} modifiers, directly or indirectly.\\n     */\\n    modifier onlyInitializing() {\\n        _checkInitializing();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Reverts if the contract is not in an initializing state. See {onlyInitializing}.\\n     */\\n    function _checkInitializing() internal view virtual {\\n        if (!_isInitializing()) {\\n            revert NotInitializing();\\n        }\\n    }\\n\\n    /**\\n     * @dev Locks the contract, preventing any future reinitialization. This cannot be part of an initializer call.\\n     * Calling this in the constructor of a contract will prevent that contract from being initialized or reinitialized\\n     * to any version. It is recommended to use this to lock implementation contracts that are designed to be called\\n     * through proxies.\\n     *\\n     * Emits an {Initialized} event the first time it is successfully executed.\\n     */\\n    function _disableInitializers() internal virtual {\\n        // solhint-disable-next-line var-name-mixedcase\\n        InitializableStorage storage $ = _getInitializableStorage();\\n\\n        if ($._initializing) {\\n            revert InvalidInitialization();\\n        }\\n        if ($._initialized != type(uint64).max) {\\n            $._initialized = type(uint64).max;\\n            emit Initialized(type(uint64).max);\\n        }\\n    }\\n\\n    /**\\n     * @dev Returns the highest version that has been initialized. See {reinitializer}.\\n     */\\n    function _getInitializedVersion() internal view returns (uint64) {\\n        return _getInitializableStorage()._initialized;\\n    }\\n\\n    /**\\n     * @dev Returns `true` if the contract is currently initializing. See {onlyInitializing}.\\n     */\\n    function _isInitializing() internal view returns (bool) {\\n        return _getInitializableStorage()._initializing;\\n    }\\n\\n    /**\\n     * @dev Pointer to storage slot. Allows integrators to override it with a custom storage location.\\n     *\\n     * NOTE: Consider following the ERC-7201 formula to derive storage locations.\\n     */\\n    function _initializableStorageSlot() internal pure virtual returns (bytes32) {\\n        return INITIALIZABLE_STORAGE;\\n    }\\n\\n    /**\\n     * @dev Returns a pointer to the storage namespace.\\n     */\\n    // solhint-disable-next-line var-name-mixedcase\\n    function _getInitializableStorage() private pure returns (InitializableStorage storage $) {\\n        bytes32 slot = _initializableStorageSlot();\\n        assembly {\\n            $.slot := slot\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0xdb4d24ee2c087c391d587cd17adfe5b3f9d93b3110b1388c2ab6c7c0ad1dcd05\",\"license\":\"MIT\"},\"@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\nimport {Initializable} from \\\"../proxy/utils/Initializable.sol\\\";\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract ContextUpgradeable is Initializable {\\n    function __Context_init() internal onlyInitializing {\\n    }\\n\\n    function __Context_init_unchained() internal onlyInitializing {\\n    }\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0xdbef5f0c787055227243a7318ef74c8a5a1108ca3a07f2b3a00ef67769e1e397\",\"license\":\"MIT\"},\"@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.1.0) (utils/ReentrancyGuard.sol)\\n\\npragma solidity ^0.8.20;\\nimport {Initializable} from \\\"../proxy/utils/Initializable.sol\\\";\\n\\n/**\\n * @dev Contract module that helps prevent reentrant calls to a function.\\n *\\n * Inheriting from `ReentrancyGuard` will make the {nonReentrant} modifier\\n * available, which can be applied to functions to make sure there are no nested\\n * (reentrant) calls to them.\\n *\\n * Note that because there is a single `nonReentrant` guard, functions marked as\\n * `nonReentrant` may not call one another. This can be worked around by making\\n * those functions `private`, and then adding `external` `nonReentrant` entry\\n * points to them.\\n *\\n * TIP: If EIP-1153 (transient storage) is available on the chain you're deploying at,\\n * consider using {ReentrancyGuardTransient} instead.\\n *\\n * TIP: If you would like to learn more about reentrancy and alternative ways\\n * to protect against it, check out our blog post\\n * https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].\\n */\\nabstract contract ReentrancyGuardUpgradeable is Initializable {\\n    // Booleans are more expensive than uint256 or any type that takes up a full\\n    // word because each write operation emits an extra SLOAD to first read the\\n    // slot's contents, replace the bits taken up by the boolean, and then write\\n    // back. This is the compiler's defense against contract upgrades and\\n    // pointer aliasing, and it cannot be disabled.\\n\\n    // The values being non-zero value makes deployment a bit more expensive,\\n    // but in exchange the refund on every call to nonReentrant will be lower in\\n    // amount. Since refunds are capped to a percentage of the total\\n    // transaction's gas, it is best to keep them low in cases like this one, to\\n    // increase the likelihood of the full refund coming into effect.\\n    uint256 private constant NOT_ENTERED = 1;\\n    uint256 private constant ENTERED = 2;\\n\\n    /// @custom:storage-location erc7201:openzeppelin.storage.ReentrancyGuard\\n    struct ReentrancyGuardStorage {\\n        uint256 _status;\\n    }\\n\\n    // keccak256(abi.encode(uint256(keccak256(\\\"openzeppelin.storage.ReentrancyGuard\\\")) - 1)) & ~bytes32(uint256(0xff))\\n    bytes32 private constant ReentrancyGuardStorageLocation = 0x9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00;\\n\\n    function _getReentrancyGuardStorage() private pure returns (ReentrancyGuardStorage storage $) {\\n        assembly {\\n            $.slot := ReentrancyGuardStorageLocation\\n        }\\n    }\\n\\n    /**\\n     * @dev Unauthorized reentrant call.\\n     */\\n    error ReentrancyGuardReentrantCall();\\n\\n    function __ReentrancyGuard_init() internal onlyInitializing {\\n        __ReentrancyGuard_init_unchained();\\n    }\\n\\n    function __ReentrancyGuard_init_unchained() internal onlyInitializing {\\n        ReentrancyGuardStorage storage $ = _getReentrancyGuardStorage();\\n        $._status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Prevents a contract from calling itself, directly or indirectly.\\n     * Calling a `nonReentrant` function from another `nonReentrant`\\n     * function is not supported. It is possible to prevent this from happening\\n     * by making the `nonReentrant` function external, and making it call a\\n     * `private` function that does the actual work.\\n     */\\n    modifier nonReentrant() {\\n        _nonReentrantBefore();\\n        _;\\n        _nonReentrantAfter();\\n    }\\n\\n    function _nonReentrantBefore() private {\\n        ReentrancyGuardStorage storage $ = _getReentrancyGuardStorage();\\n        // On the first call to nonReentrant, _status will be NOT_ENTERED\\n        if ($._status == ENTERED) {\\n            revert ReentrancyGuardReentrantCall();\\n        }\\n\\n        // Any calls to nonReentrant after this point will fail\\n        $._status = ENTERED;\\n    }\\n\\n    function _nonReentrantAfter() private {\\n        ReentrancyGuardStorage storage $ = _getReentrancyGuardStorage();\\n        // By storing the original value once again, a refund is triggered (see\\n        // https://eips.ethereum.org/EIPS/eip-2200)\\n        $._status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Returns true if the reentrancy guard is currently set to \\\"entered\\\", which indicates there is a\\n     * `nonReentrant` function in the call stack.\\n     */\\n    function _reentrancyGuardEntered() internal view returns (bool) {\\n        ReentrancyGuardStorage storage $ = _getReentrancyGuardStorage();\\n        return $._status == ENTERED;\\n    }\\n}\\n\",\"keccak256\":\"0x361126a17677994081cd9cb69c3f50cffff6e920d25cb7e428acdb1ae41d1866\",\"license\":\"MIT\"},\"@openzeppelin/contracts/proxy/Clones.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.4.0) (proxy/Clones.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Create2} from \\\"../utils/Create2.sol\\\";\\nimport {Errors} from \\\"../utils/Errors.sol\\\";\\n\\n/**\\n * @dev https://eips.ethereum.org/EIPS/eip-1167[ERC-1167] is a standard for\\n * deploying minimal proxy contracts, also known as \\\"clones\\\".\\n *\\n * > To simply and cheaply clone contract functionality in an immutable way, this standard specifies\\n * > a minimal bytecode implementation that delegates all calls to a known, fixed address.\\n *\\n * The library includes functions to deploy a proxy using either `create` (traditional deployment) or `create2`\\n * (salted deterministic deployment). It also includes functions to predict the addresses of clones deployed using the\\n * deterministic method.\\n */\\nlibrary Clones {\\n    error CloneArgumentsTooLong();\\n\\n    /**\\n     * @dev Deploys and returns the address of a clone that mimics the behavior of `implementation`.\\n     *\\n     * This function uses the create opcode, which should never revert.\\n     *\\n     * WARNING: This function does not check if `implementation` has code. A clone that points to an address\\n     * without code cannot be initialized. Initialization calls may appear to be successful when, in reality, they\\n     * have no effect and leave the clone uninitialized, allowing a third party to initialize it later.\\n     */\\n    function clone(address implementation) internal returns (address instance) {\\n        return clone(implementation, 0);\\n    }\\n\\n    /**\\n     * @dev Same as {xref-Clones-clone-address-}[clone], but with a `value` parameter to send native currency\\n     * to the new contract.\\n     *\\n     * WARNING: This function does not check if `implementation` has code. A clone that points to an address\\n     * without code cannot be initialized. Initialization calls may appear to be successful when, in reality, they\\n     * have no effect and leave the clone uninitialized, allowing a third party to initialize it later.\\n     *\\n     * NOTE: Using a non-zero value at creation will require the contract using this function (e.g. a factory)\\n     * to always have enough balance for new deployments. Consider exposing this function under a payable method.\\n     */\\n    function clone(address implementation, uint256 value) internal returns (address instance) {\\n        if (address(this).balance < value) {\\n            revert Errors.InsufficientBalance(address(this).balance, value);\\n        }\\n        assembly (\\\"memory-safe\\\") {\\n            // Cleans the upper 96 bits of the `implementation` word, then packs the first 3 bytes\\n            // of the `implementation` address with the bytecode before the address.\\n            mstore(0x00, or(shr(0xe8, shl(0x60, implementation)), 0x3d602d80600a3d3981f3363d3d373d3d3d363d73000000))\\n            // Packs the remaining 17 bytes of `implementation` with the bytecode after the address.\\n            mstore(0x20, or(shl(0x78, implementation), 0x5af43d82803e903d91602b57fd5bf3))\\n            instance := create(value, 0x09, 0x37)\\n        }\\n        if (instance == address(0)) {\\n            revert Errors.FailedDeployment();\\n        }\\n    }\\n\\n    /**\\n     * @dev Deploys and returns the address of a clone that mimics the behavior of `implementation`.\\n     *\\n     * This function uses the create2 opcode and a `salt` to deterministically deploy\\n     * the clone. Using the same `implementation` and `salt` multiple times will revert, since\\n     * the clones cannot be deployed twice at the same address.\\n     *\\n     * WARNING: This function does not check if `implementation` has code. A clone that points to an address\\n     * without code cannot be initialized. Initialization calls may appear to be successful when, in reality, they\\n     * have no effect and leave the clone uninitialized, allowing a third party to initialize it later.\\n     */\\n    function cloneDeterministic(address implementation, bytes32 salt) internal returns (address instance) {\\n        return cloneDeterministic(implementation, salt, 0);\\n    }\\n\\n    /**\\n     * @dev Same as {xref-Clones-cloneDeterministic-address-bytes32-}[cloneDeterministic], but with\\n     * a `value` parameter to send native currency to the new contract.\\n     *\\n     * WARNING: This function does not check if `implementation` has code. A clone that points to an address\\n     * without code cannot be initialized. Initialization calls may appear to be successful when, in reality, they\\n     * have no effect and leave the clone uninitialized, allowing a third party to initialize it later.\\n     *\\n     * NOTE: Using a non-zero value at creation will require the contract using this function (e.g. a factory)\\n     * to always have enough balance for new deployments. Consider exposing this function under a payable method.\\n     */\\n    function cloneDeterministic(\\n        address implementation,\\n        bytes32 salt,\\n        uint256 value\\n    ) internal returns (address instance) {\\n        if (address(this).balance < value) {\\n            revert Errors.InsufficientBalance(address(this).balance, value);\\n        }\\n        assembly (\\\"memory-safe\\\") {\\n            // Cleans the upper 96 bits of the `implementation` word, then packs the first 3 bytes\\n            // of the `implementation` address with the bytecode before the address.\\n            mstore(0x00, or(shr(0xe8, shl(0x60, implementation)), 0x3d602d80600a3d3981f3363d3d373d3d3d363d73000000))\\n            // Packs the remaining 17 bytes of `implementation` with the bytecode after the address.\\n            mstore(0x20, or(shl(0x78, implementation), 0x5af43d82803e903d91602b57fd5bf3))\\n            instance := create2(value, 0x09, 0x37, salt)\\n        }\\n        if (instance == address(0)) {\\n            revert Errors.FailedDeployment();\\n        }\\n    }\\n\\n    /**\\n     * @dev Computes the address of a clone deployed using {Clones-cloneDeterministic}.\\n     */\\n    function predictDeterministicAddress(\\n        address implementation,\\n        bytes32 salt,\\n        address deployer\\n    ) internal pure returns (address predicted) {\\n        assembly (\\\"memory-safe\\\") {\\n            let ptr := mload(0x40)\\n            mstore(add(ptr, 0x38), deployer)\\n            mstore(add(ptr, 0x24), 0x5af43d82803e903d91602b57fd5bf3ff)\\n            mstore(add(ptr, 0x14), implementation)\\n            mstore(ptr, 0x3d602d80600a3d3981f3363d3d373d3d3d363d73)\\n            mstore(add(ptr, 0x58), salt)\\n            mstore(add(ptr, 0x78), keccak256(add(ptr, 0x0c), 0x37))\\n            predicted := and(keccak256(add(ptr, 0x43), 0x55), 0xffffffffffffffffffffffffffffffffffffffff)\\n        }\\n    }\\n\\n    /**\\n     * @dev Computes the address of a clone deployed using {Clones-cloneDeterministic}.\\n     */\\n    function predictDeterministicAddress(\\n        address implementation,\\n        bytes32 salt\\n    ) internal view returns (address predicted) {\\n        return predictDeterministicAddress(implementation, salt, address(this));\\n    }\\n\\n    /**\\n     * @dev Deploys and returns the address of a clone that mimics the behavior of `implementation` with custom\\n     * immutable arguments. These are provided through `args` and cannot be changed after deployment. To\\n     * access the arguments within the implementation, use {fetchCloneArgs}.\\n     *\\n     * This function uses the create opcode, which should never revert.\\n     *\\n     * WARNING: This function does not check if `implementation` has code. A clone that points to an address\\n     * without code cannot be initialized. Initialization calls may appear to be successful when, in reality, they\\n     * have no effect and leave the clone uninitialized, allowing a third party to initialize it later.\\n     */\\n    function cloneWithImmutableArgs(address implementation, bytes memory args) internal returns (address instance) {\\n        return cloneWithImmutableArgs(implementation, args, 0);\\n    }\\n\\n    /**\\n     * @dev Same as {xref-Clones-cloneWithImmutableArgs-address-bytes-}[cloneWithImmutableArgs], but with a `value`\\n     * parameter to send native currency to the new contract.\\n     *\\n     * WARNING: This function does not check if `implementation` has code. A clone that points to an address\\n     * without code cannot be initialized. Initialization calls may appear to be successful when, in reality, they\\n     * have no effect and leave the clone uninitialized, allowing a third party to initialize it later.\\n     *\\n     * NOTE: Using a non-zero value at creation will require the contract using this function (e.g. a factory)\\n     * to always have enough balance for new deployments. Consider exposing this function under a payable method.\\n     */\\n    function cloneWithImmutableArgs(\\n        address implementation,\\n        bytes memory args,\\n        uint256 value\\n    ) internal returns (address instance) {\\n        if (address(this).balance < value) {\\n            revert Errors.InsufficientBalance(address(this).balance, value);\\n        }\\n        bytes memory bytecode = _cloneCodeWithImmutableArgs(implementation, args);\\n        assembly (\\\"memory-safe\\\") {\\n            instance := create(value, add(bytecode, 0x20), mload(bytecode))\\n        }\\n        if (instance == address(0)) {\\n            revert Errors.FailedDeployment();\\n        }\\n    }\\n\\n    /**\\n     * @dev Deploys and returns the address of a clone that mimics the behavior of `implementation` with custom\\n     * immutable arguments. These are provided through `args` and cannot be changed after deployment. To\\n     * access the arguments within the implementation, use {fetchCloneArgs}.\\n     *\\n     * This function uses the create2 opcode and a `salt` to deterministically deploy the clone. Using the same\\n     * `implementation`, `args` and `salt` multiple times will revert, since the clones cannot be deployed twice\\n     * at the same address.\\n     *\\n     * WARNING: This function does not check if `implementation` has code. A clone that points to an address\\n     * without code cannot be initialized. Initialization calls may appear to be successful when, in reality, they\\n     * have no effect and leave the clone uninitialized, allowing a third party to initialize it later.\\n     */\\n    function cloneDeterministicWithImmutableArgs(\\n        address implementation,\\n        bytes memory args,\\n        bytes32 salt\\n    ) internal returns (address instance) {\\n        return cloneDeterministicWithImmutableArgs(implementation, args, salt, 0);\\n    }\\n\\n    /**\\n     * @dev Same as {xref-Clones-cloneDeterministicWithImmutableArgs-address-bytes-bytes32-}[cloneDeterministicWithImmutableArgs],\\n     * but with a `value` parameter to send native currency to the new contract.\\n     *\\n     * WARNING: This function does not check if `implementation` has code. A clone that points to an address\\n     * without code cannot be initialized. Initialization calls may appear to be successful when, in reality, they\\n     * have no effect and leave the clone uninitialized, allowing a third party to initialize it later.\\n     *\\n     * NOTE: Using a non-zero value at creation will require the contract using this function (e.g. a factory)\\n     * to always have enough balance for new deployments. Consider exposing this function under a payable method.\\n     */\\n    function cloneDeterministicWithImmutableArgs(\\n        address implementation,\\n        bytes memory args,\\n        bytes32 salt,\\n        uint256 value\\n    ) internal returns (address instance) {\\n        bytes memory bytecode = _cloneCodeWithImmutableArgs(implementation, args);\\n        return Create2.deploy(value, salt, bytecode);\\n    }\\n\\n    /**\\n     * @dev Computes the address of a clone deployed using {Clones-cloneDeterministicWithImmutableArgs}.\\n     */\\n    function predictDeterministicAddressWithImmutableArgs(\\n        address implementation,\\n        bytes memory args,\\n        bytes32 salt,\\n        address deployer\\n    ) internal pure returns (address predicted) {\\n        bytes memory bytecode = _cloneCodeWithImmutableArgs(implementation, args);\\n        return Create2.computeAddress(salt, keccak256(bytecode), deployer);\\n    }\\n\\n    /**\\n     * @dev Computes the address of a clone deployed using {Clones-cloneDeterministicWithImmutableArgs}.\\n     */\\n    function predictDeterministicAddressWithImmutableArgs(\\n        address implementation,\\n        bytes memory args,\\n        bytes32 salt\\n    ) internal view returns (address predicted) {\\n        return predictDeterministicAddressWithImmutableArgs(implementation, args, salt, address(this));\\n    }\\n\\n    /**\\n     * @dev Get the immutable args attached to a clone.\\n     *\\n     * - If `instance` is a clone that was deployed using `clone` or `cloneDeterministic`, this\\n     *   function will return an empty array.\\n     * - If `instance` is a clone that was deployed using `cloneWithImmutableArgs` or\\n     *   `cloneDeterministicWithImmutableArgs`, this function will return the args array used at\\n     *   creation.\\n     * - If `instance` is NOT a clone deployed using this library, the behavior is undefined. This\\n     *   function should only be used to check addresses that are known to be clones.\\n     */\\n    function fetchCloneArgs(address instance) internal view returns (bytes memory) {\\n        bytes memory result = new bytes(instance.code.length - 45); // revert if length is too short\\n        assembly (\\\"memory-safe\\\") {\\n            extcodecopy(instance, add(result, 32), 45, mload(result))\\n        }\\n        return result;\\n    }\\n\\n    /**\\n     * @dev Helper that prepares the initcode of the proxy with immutable args.\\n     *\\n     * An assembly variant of this function requires copying the `args` array, which can be efficiently done using\\n     * `mcopy`. Unfortunately, that opcode is not available before cancun. A pure solidity implementation using\\n     * abi.encodePacked is more expensive but also more portable and easier to review.\\n     *\\n     * NOTE: https://eips.ethereum.org/EIPS/eip-170[EIP-170] limits the length of the contract code to 24576 bytes.\\n     * With the proxy code taking 45 bytes, that limits the length of the immutable args to 24531 bytes.\\n     */\\n    function _cloneCodeWithImmutableArgs(\\n        address implementation,\\n        bytes memory args\\n    ) private pure returns (bytes memory) {\\n        if (args.length > 24531) revert CloneArgumentsTooLong();\\n        return\\n            abi.encodePacked(\\n                hex\\\"61\\\",\\n                uint16(args.length + 45),\\n                hex\\\"3d81600a3d39f3363d3d373d3d3d363d73\\\",\\n                implementation,\\n                hex\\\"5af43d82803e903d91602b57fd5bf3\\\",\\n                args\\n            );\\n    }\\n}\\n\",\"keccak256\":\"0x7e918671c04972845975935ea13c9ce0be1228031ba0e929d0f1f68fd1f17214\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Create2.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.1.0) (utils/Create2.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Errors} from \\\"./Errors.sol\\\";\\n\\n/**\\n * @dev Helper to make usage of the `CREATE2` EVM opcode easier and safer.\\n * `CREATE2` can be used to compute in advance the address where a smart\\n * contract will be deployed, which allows for interesting new mechanisms known\\n * as 'counterfactual interactions'.\\n *\\n * See the https://eips.ethereum.org/EIPS/eip-1014#motivation[EIP] for more\\n * information.\\n */\\nlibrary Create2 {\\n    /**\\n     * @dev There's no code to deploy.\\n     */\\n    error Create2EmptyBytecode();\\n\\n    /**\\n     * @dev Deploys a contract using `CREATE2`. The address where the contract\\n     * will be deployed can be known in advance via {computeAddress}.\\n     *\\n     * The bytecode for a contract can be obtained from Solidity with\\n     * `type(contractName).creationCode`.\\n     *\\n     * Requirements:\\n     *\\n     * - `bytecode` must not be empty.\\n     * - `salt` must have not been used for `bytecode` already.\\n     * - the factory must have a balance of at least `amount`.\\n     * - if `amount` is non-zero, `bytecode` must have a `payable` constructor.\\n     */\\n    function deploy(uint256 amount, bytes32 salt, bytes memory bytecode) internal returns (address addr) {\\n        if (address(this).balance < amount) {\\n            revert Errors.InsufficientBalance(address(this).balance, amount);\\n        }\\n        if (bytecode.length == 0) {\\n            revert Create2EmptyBytecode();\\n        }\\n        assembly (\\\"memory-safe\\\") {\\n            addr := create2(amount, add(bytecode, 0x20), mload(bytecode), salt)\\n            // if no address was created, and returndata is not empty, bubble revert\\n            if and(iszero(addr), not(iszero(returndatasize()))) {\\n                let p := mload(0x40)\\n                returndatacopy(p, 0, returndatasize())\\n                revert(p, returndatasize())\\n            }\\n        }\\n        if (addr == address(0)) {\\n            revert Errors.FailedDeployment();\\n        }\\n    }\\n\\n    /**\\n     * @dev Returns the address where a contract will be stored if deployed via {deploy}. Any change in the\\n     * `bytecodeHash` or `salt` will result in a new destination address.\\n     */\\n    function computeAddress(bytes32 salt, bytes32 bytecodeHash) internal view returns (address) {\\n        return computeAddress(salt, bytecodeHash, address(this));\\n    }\\n\\n    /**\\n     * @dev Returns the address where a contract will be stored if deployed via {deploy} from a contract located at\\n     * `deployer`. If `deployer` is this contract's address, returns the same value as {computeAddress}.\\n     */\\n    function computeAddress(bytes32 salt, bytes32 bytecodeHash, address deployer) internal pure returns (address addr) {\\n        assembly (\\\"memory-safe\\\") {\\n            let ptr := mload(0x40) // Get free memory pointer\\n\\n            // |                   | \\u2193 ptr ...  \\u2193 ptr + 0x0B (start) ...  \\u2193 ptr + 0x20 ...  \\u2193 ptr + 0x40 ...   |\\n            // |-------------------|---------------------------------------------------------------------------|\\n            // | bytecodeHash      |                                                        CCCCCCCCCCCCC...CC |\\n            // | salt              |                                      BBBBBBBBBBBBB...BB                   |\\n            // | deployer          | 000000...0000AAAAAAAAAAAAAAAAAAA...AA                                     |\\n            // | 0xFF              |            FF                                                             |\\n            // |-------------------|---------------------------------------------------------------------------|\\n            // | memory            | 000000...00FFAAAAAAAAAAAAAAAAAAA...AABBBBBBBBBBBBB...BBCCCCCCCCCCCCC...CC |\\n            // | keccak(start, 85) |            \\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191\\u2191 |\\n\\n            mstore(add(ptr, 0x40), bytecodeHash)\\n            mstore(add(ptr, 0x20), salt)\\n            mstore(ptr, deployer) // Right-aligned with 12 preceding garbage bytes\\n            let start := add(ptr, 0x0b) // The hashed data starts at the final garbage byte which we will set to 0xff\\n            mstore8(start, 0xff)\\n            addr := and(keccak256(start, 85), 0xffffffffffffffffffffffffffffffffffffffff)\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0xbb7e8401583d26268ea9103013bcdcd90866a7718bd91105ebd21c9bf11f4f06\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Errors.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.1.0) (utils/Errors.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Collection of common custom errors used in multiple contracts\\n *\\n * IMPORTANT: Backwards compatibility is not guaranteed in future versions of the library.\\n * It is recommended to avoid relying on the error API for critical functionality.\\n *\\n * _Available since v5.1._\\n */\\nlibrary Errors {\\n    /**\\n     * @dev The ETH balance of the account is not enough to perform the operation.\\n     */\\n    error InsufficientBalance(uint256 balance, uint256 needed);\\n\\n    /**\\n     * @dev A call to an address target failed. The target may have reverted.\\n     */\\n    error FailedCall();\\n\\n    /**\\n     * @dev The deployment failed.\\n     */\\n    error FailedDeployment();\\n\\n    /**\\n     * @dev A necessary precompile is missing.\\n     */\\n    error MissingPrecompile(address);\\n}\\n\",\"keccak256\":\"0x6afa713bfd42cf0f7656efa91201007ac465e42049d7de1d50753a373648c123\",\"license\":\"MIT\"},\"contracts/Factory.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\nimport \\\"./interfaces/IFactory.sol\\\";\\nimport \\\"./interfaces/IBondingCurve.sol\\\";\\nimport \\\"@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol\\\";\\nimport \\\"@openzeppelin/contracts/proxy/Clones.sol\\\";\\nimport \\\"@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol\\\";\\nimport \\\"@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol\\\";\\n\\n/**\\n * @title Factory\\n * @notice Factory contract for deploying bonding curve systems\\n * @dev Implements minimal proxy pattern for gas-efficient deployment\\n */\\ncontract Factory is\\n    IFactory,\\n    Initializable,\\n    Ownable2StepUpgradeable,\\n    ReentrancyGuardUpgradeable\\n{\\n    using Clones for address;\\n\\n    // State variables\\n    address private tokenImplementation;\\n    address private bondingCurveImplementation;\\n    address private lockContract;\\n    uint256 private deploymentFee;\\n    BondingCurveSettings private settings;\\n    // Deployment tracking\\n    mapping(address => address) private tokenToBondingCurve;\\n    mapping(address => address) private bondingCurveToToken;\\n\\n    /**\\n     * @dev Constructor is disabled since this contract is meant to be used behind a proxy\\n     */\\n    constructor() {\\n        // this line is commented by Menaka to avoid some proxy related conflicts\\n        //_disableInitializers();\\n    }\\n\\n    /**\\n     * @inheritdoc IFactory\\n     */\\n    function initialize(\\n        uint256 factoryFees,\\n        address owner,\\n        address tokenImpl,\\n        address bondingCurveImpl,\\n        address lockContractAddr,\\n        BondingCurveSettings calldata initialSettings\\n    ) external initializer {\\n        if (owner == address(0)) revert ZeroAddress();\\n        if (tokenImpl == address(0)) revert ZeroAddress();\\n        if (bondingCurveImpl == address(0)) revert ZeroAddress();\\n        if (lockContractAddr == address(0)) revert ZeroAddress();\\n\\n        __Ownable_init(owner);\\n        __ReentrancyGuard_init();\\n\\n        tokenImplementation = tokenImpl;\\n        bondingCurveImplementation = bondingCurveImpl;\\n        lockContract = lockContractAddr;\\n        settings = initialSettings;\\n        deploymentFee = factoryFees;\\n    }\\n\\n    function updateBondingCurveSettings(\\n        BondingCurveSettings calldata newSettings\\n    ) external onlyOwner {\\n        // Update settings\\n        settings = newSettings;\\n        emit BondingCurveSettingsUpdated(\\n            newSettings.virtualEth,\\n            newSettings.bondingTarget,\\n            newSettings.minContribution,\\n            newSettings.poolFee,\\n            newSettings.sellAdminFee,\\n            newSettings.sellOwnerFee,\\n            newSettings.isAdminFeeEnabled,\\n            newSettings.isCreatorFeeEnabled\\n        );\\n    }\\n\\n    function getBondingCurveSettings()\\n        external\\n        view\\n        returns (BondingCurveSettings memory)\\n    {\\n        return settings;\\n    }\\n\\n    /**\\n     * @inheritdoc IFactory\\n     */\\n    function deployBondingCurveSystem(\\n        string calldata name,\\n        string calldata symbol,\\n        string calldata tokenMetadataURL\\n    )\\n        external\\n        payable\\n        nonReentrant\\n        returns (address tokenAddress, address bondingCurveAddress)\\n    {\\n        // Validate deployment fee\\n        if (msg.value < deploymentFee) {\\n            revert InsufficientDeploymentFee(msg.value, deploymentFee);\\n        }\\n\\n        // Validate parameters\\n        if (bytes(name).length == 0 || bytes(symbol).length == 0) {\\n            revert InvalidDeploymentParameters();\\n        }\\n\\n        // Deploy token contract\\n        tokenAddress = tokenImplementation.clone();\\n\\n        // Initialize token with  _msgSender() as owner\\n        (bool tokenSuccess, ) = tokenAddress.call(\\n            abi.encodeWithSignature(\\\"initialize(string,string,string)\\\", name, symbol, tokenMetadataURL)\\n        );\\n        if (!tokenSuccess) revert InitializationFailed();\\n\\n        // Deploy bonding curve contract\\n        bondingCurveAddress = bondingCurveImplementation.clone();\\n\\n        // Mint total token supply directly to the bonding curve contract **before** its initialization\\n        // so that `tokenReserve` inside the bonding curve correctly reflects the available token balance.\\n        (bool mintSuccess, ) = tokenAddress.call(\\n            abi.encodeWithSignature(\\n                \\\"mintTotalSupply(address)\\\",\\n                bondingCurveAddress\\n            )\\n        );\\n        if (!mintSuccess) revert TokenMintingFailed();\\n\\n        // Now initialize the bonding curve. During initialization it will read\\n        // its current token balance (just minted above) and set `tokenReserve` correctly.\\n        IBondingCurve(bondingCurveAddress).initialize(\\n            tokenAddress,\\n            lockContract,\\n            _msgSender(),\\n            settings\\n        );\\n\\n        // Store the relationship between token and bonding curve\\n        tokenToBondingCurve[tokenAddress] = bondingCurveAddress;\\n        bondingCurveToToken[bondingCurveAddress] = tokenAddress;\\n\\n        emit BondingCurveSystemDeployed(\\n            bondingCurveAddress,\\n            tokenAddress,\\n            _msgSender(),\\n            name,\\n            symbol,\\n            tokenMetadataURL\\n        );\\n\\n        // Refund excess deployment fee\\n        if (msg.value > deploymentFee) {\\n            (bool refundSuccess, ) = _msgSender().call{\\n                value: msg.value - deploymentFee\\n            }(\\\"\\\");\\n            if (!refundSuccess) revert RefundFailed();\\n        }\\n\\n        return (tokenAddress, bondingCurveAddress);\\n    }\\n\\n    /**\\n     * @inheritdoc IFactory\\n     */\\n    function updateDeploymentFee(uint256 newFee) external onlyOwner {\\n        uint256 oldFee = deploymentFee;\\n        deploymentFee = newFee;\\n        emit DeploymentFeeUpdated(oldFee, newFee);\\n    }\\n\\n    /**\\n     * @inheritdoc IFactory\\n     */\\n    function withdrawFees(address recipient) external onlyOwner {\\n        if (recipient == address(0)) revert ZeroAddress();\\n\\n        uint256 balance = address(this).balance;\\n        if (balance == 0) revert NoFeesToWithdraw();\\n\\n        (bool success, ) = recipient.call{value: balance}(\\\"\\\");\\n        if (!success) revert FeeWithdrawalFailed();\\n\\n        emit FeesWithdrawn(recipient, balance);\\n    }\\n\\n    /**\\n     * @inheritdoc IFactory\\n     */\\n    function getDeploymentFee() external view returns (uint256) {\\n        return deploymentFee;\\n    }\\n\\n    /**\\n     * @inheritdoc IFactory\\n     */\\n    function getTokenImplementation() external view returns (address) {\\n        return tokenImplementation;\\n    }\\n\\n    /**\\n     * @inheritdoc IFactory\\n     */\\n    function getBondingCurveImplementation() external view returns (address) {\\n        return bondingCurveImplementation;\\n    }\\n\\n    /**\\n     * @inheritdoc IFactory\\n     */\\n    function getLockContract() external view returns (address) {\\n        return lockContract;\\n    }\\n\\n    /**\\n     * @notice Get the bonding curve address associated with a token\\n     * @param token The token address to query\\n     * @return The associated bonding curve address\\n     */\\n    function getBondingCurveForToken(\\n        address token\\n    ) external view returns (address) {\\n        return tokenToBondingCurve[token];\\n    }\\n\\n    /**\\n     * @notice Get the token address associated with a bonding curve\\n     * @param bondingCurve The bonding curve address to query\\n     * @return The associated token address\\n     */\\n    function getTokenForBondingCurve(\\n        address bondingCurve\\n    ) external view returns (address) {\\n        return bondingCurveToToken[bondingCurve];\\n    }\\n\\n    /**\\n     * @dev Required for the contract to receive ETH\\n     */\\n    receive() external payable {}\\n}\\n\",\"keccak256\":\"0x6d9d931da064bc800a3bd895ddc4fc43c90038802a9ecdd8f073216c5257ea92\",\"license\":\"MIT\"},\"contracts/interfaces/IBondingCurve.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\nimport \\\"./IFactory.sol\\\";\\n\\n/**\\n * @title IBondingCurve\\n * @notice Interface for the bonding curve contract that manages token distribution and liquidity\\n * @dev Implements constant product AMM formula with bonding and finalized phases\\n */\\ninterface IBondingCurve {\\n    // Custom Errors\\n    error ZeroAddress();\\n    error InitializationFailed();\\n    error BondingTargetReached();\\n    error ContributionTooLow();\\n    error InvalidPhase();\\n    error InsufficientTokens();\\n    error InsufficientETH();\\n    error SlippageExceeded();\\n    error TransferFailed();\\n    error CannotFinalizeYet();\\n    error AlreadyFinalized();\\n    error NoFeesToWithdraw();\\n    error InvalidParameters();\\n    error OverflowRisk();\\n    error PurchaseTooLarge();\\n    error FlashLoanProtection();\\n    error InvalidReserves();\\n\\n    // Events\\n    event TokensPurchased(\\n        address indexed buyer,\\n        uint256 ethAmount,\\n        uint256 tokenAmount,\\n        uint256 currentPrice,\\n        uint256 ethReserve,\\n        uint256 tokenReserve,\\n        uint256 adminFee,\\n        uint256 ownerFee,\\n        uint256 ethRefunded\\n    );\\n\\n    event TokensSold(\\n        address indexed seller,\\n        uint256 tokenAmount,\\n        uint256 ethAmount,\\n        uint256 adminFee,\\n        uint256 ownerFee,\\n        uint256 currentPrice,\\n        uint256 ethReserve,\\n        uint256 tokenReserve\\n    );\\n\\n    event CurveFinalized(\\n        address indexed uniswapPool,\\n        uint256 indexed lpTokenId\\n    );\\n\\n    event ReadyToMigrate(\\n        address indexed token,\\n        address indexed bondingCurve,\\n        uint256 totalETHCollected,\\n        uint256 bondingTarget,\\n        uint256 tokenReserve\\n    );\\n\\n    event FeesWithdrawn(uint256 amount);\\n    \\n    event ExcessETHRefunded(\\n        address indexed buyer,\\n        uint256 refundAmount\\n    );\\n\\n    // State-Changing Functions\\n    /**\\n     * @notice Initialize the bonding curve contract\\n     * @param token_ Address of the ERC20 token\\n     * @param lock_ Address of the LP NFT lock contract\\n     * @param owner_ Address that will own the contract\\n     */\\n    function initialize(\\n        address token_,\\n        address lock_,\\n        address owner_,\\n        IFactory.BondingCurveSettings calldata settings_\\n    ) external;\\n\\n    /**\\n     * @notice Buy tokens during bonding phase\\n     * @param minTokens Minimum tokens to receive (slippage protection)\\n     */\\n    function buyTokens(\\n        uint256 minTokens\\n        , uint256 actualValue\\n    ) external payable returns (uint256 tokensToReceive, uint256 adminFee, uint256 ownerFee);\\n\\n    /**\\n     * @notice Sell tokens during bonding phase\\n     * @param tokenAmount Amount of tokens to sell\\n     * @param minETH Minimum ETH to receive (slippage protection)\\n     */\\n    function sellTokens(\\n        uint256 tokenAmount,\\n        uint256 minETH\\n    ) external returns (uint256 ethToReceive, uint256 adminFee, uint256 ownerFee);\\n\\n    /**\\n     * @notice Finalize the curve and create Uniswap pool\\n     * @dev Only callable when bonding target is reached\\n     */\\n    function finalizeCurve() external  returns (uint256 amount, uint256 fee);\\n}\\n\",\"keccak256\":\"0x83223be1b8e065c02486f897855868f806c427b4a6928d368af5e5faa1af38f2\",\"license\":\"MIT\"},\"contracts/interfaces/IFactory.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\n/**\\n * @title IFactory\\n * @notice Interface for the factory contract that deploys token and bonding curve instances\\n * @dev Factory is deployed via minimal proxy pattern and implements Initializable\\n */\\ninterface IFactory {\\n    // Custom Errors\\n    /// @notice Thrown when an address parameter is zero\\n    error ZeroAddress();\\n\\n    /// @notice Thrown when initialization fails\\n    error InitializationFailed();\\n\\n    /// @notice Thrown when caller is not authorized\\n    error Unauthorized();\\n\\n    /// @notice Thrown when deployment fee is insufficient\\n    /// @param provided The amount of ETH provided\\n    /// @param required The required deployment fee\\n    error InsufficientDeploymentFee(uint256 provided, uint256 required);\\n\\n    /// @notice Thrown when deployment parameters are invalid\\n    error InvalidDeploymentParameters();\\n\\n    /// @notice Thrown when deployment minting fails\\n    error TokenMintingFailed();\\n\\n    /// @notice Thrown when deployment extra fees refund fails\\n    error RefundFailed();\\n    error NoFeesToWithdraw();\\n    error FeeWithdrawalFailed();\\n\\n    // Events\\n    /**\\n     * @notice Emitted when a new bonding curve system is deployed\\n     * @param bondingCurveAddress The address of the deployed bonding curve\\n     * @param tokenAddress The address of the deployed token\\n     * @param owner The address that will own both contracts\\n     * @param name Token name\\n     * @param symbol Token symbol\\n     * @param tokenMetadataURL URL for token metadata\\n     */\\n    event BondingCurveSystemDeployed(\\n        address indexed bondingCurveAddress,\\n        address indexed tokenAddress,\\n        address indexed owner,\\n        string name,\\n        string symbol,\\n        string tokenMetadataURL\\n    );\\n\\n    /**\\n     * @notice Emitted when deployment fee is updated\\n     * @param oldFee Previous fee amount\\n     * @param newFee New fee amount\\n     */\\n    event DeploymentFeeUpdated(uint256 oldFee, uint256 newFee);\\n\\n    /**\\n     * @notice Emitted when fees are withdrawn\\n     * @param recipient Address receiving the fees\\n     * @param amount Amount withdrawn\\n     */\\n    event FeesWithdrawn(address indexed recipient, uint256 amount);\\n\\n    // Add new events\\n    event BondingCurveSettingsUpdated(\\n        uint256 virtualEth,\\n        uint256 bondingTarget,\\n        uint256 minContribution,\\n        uint24 poolFee,\\n        uint24 sellAdminFee,\\n        uint24 sellOwnerFee,\\n        bool isAdminFeeEnabled,\\n        bool isCreatorFeeEnabled\\n    );\\n\\n    struct BondingCurveSettings {\\n        uint256 virtualEth;\\n        uint256 bondingTarget;\\n        uint256 minContribution;\\n        uint24 poolFee;\\n        uint24 sellAdminFee;\\n        uint24 sellOwnerFee;\\n        uint24 buyFee;\\n        uint24 graduateFee;\\n        address uniswapV3Factory;\\n        address positionManager;\\n        address weth;\\n        address feeTo;\\n        uint256 creatorFee;\\n        uint256 adminFee;\\n        bool isAdminFeeEnabled;\\n        bool isCreatorFeeEnabled;\\n    }\\n\\n    // Add new functions\\n    function getBondingCurveSettings()\\n        external\\n        view\\n        returns (BondingCurveSettings memory);\\n\\n    function updateBondingCurveSettings(\\n        BondingCurveSettings calldata newSettings\\n    ) external;\\n\\n    // View Functions\\n    /**\\n     * @notice Get the current deployment fee\\n     * @return Current fee amount in wei\\n     */\\n    function getDeploymentFee() external view returns (uint256);\\n\\n    /**\\n     * @notice Get the token implementation address\\n     * @return Address of the token implementation contract\\n     */\\n    function getTokenImplementation() external view returns (address);\\n\\n    /**\\n     * @notice Get the bonding curve implementation address\\n     * @return Address of the bonding curve implementation contract\\n     */\\n    function getBondingCurveImplementation() external view returns (address);\\n\\n    /**\\n     * @notice Get the LP NFT lock contract address\\n     * @return Address of the LP NFT lock contract\\n     */\\n    function getLockContract() external view returns (address);\\n\\n    // State-Changing Functions\\n    /**\\n     * @notice Initialize the factory contract\\n     * @param owner Address that will own the factory\\n     * @param tokenImpl Address of the token implementation\\n     * @param bondingCurveImpl Address of the bonding curve implementation\\n     * @param lockContract Address of the LP NFT lock contract\\n     */\\n    // Update initialize function\\n    function initialize(\\n        uint256 factoryFees,\\n        address owner,\\n        address tokenImpl,\\n        address bondingCurveImpl,\\n        address lockContract,\\n        BondingCurveSettings calldata settings\\n    ) external;\\n\\n    /**\\n     * @notice Deploy a complete bonding curve system (token + bonding curve)\\n     * @param name Token name\\n     * @param symbol Token symbol\\n     * @param tokenMetadataURL URL for token metadata\\n     * @return tokenAddress Address of the deployed token contract\\n     * @return bondingCurveAddress Address of the deployed bonding curve\\n     */\\n    function deployBondingCurveSystem(\\n        string calldata name,\\n        string calldata symbol,\\n        string calldata tokenMetadataURL\\n    )\\n        external\\n        payable\\n        returns (address tokenAddress, address bondingCurveAddress);\\n\\n    /**\\n     * @notice Update the deployment fee\\n     * @param newFee New fee amount in wei\\n     */\\n    function updateDeploymentFee(uint256 newFee) external;\\n\\n    /**\\n     * @notice Withdraw collected fees\\n     * @param recipient Address to receive the fees\\n     */\\n    function withdrawFees(address recipient) external;\\n}\\n\",\"keccak256\":\"0x3a00b4cbbd75812cb1ba3bc98f8ec24ef10843e07d5210066f8e146fdcd31690\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x608060405234801561001057600080fd5b50611829806100206000396000f3fe6080604052600436106101025760003560e01c8063a290566811610095578063d0c05a9211610064578063d0c05a9214610429578063e30c397814610447578063e6d9d1861461045c578063f1f7c6fc1461047c578063f2fde38b1461049a57600080fd5b8063a290566814610221578063b00cb6951461039d578063b2834bb1146103d0578063cef315d91461040957600080fd5b8063709bc7f3116100d1578063709bc7f3146101c4578063715018a6146101e257806379ba5097146101f75780638da5cb5b1461020c57600080fd5b8063164e68de1461010e57806346c549cc14610130578063499200db14610153578063593726b61461017357600080fd5b3661010957005b600080fd5b34801561011a57600080fd5b5061012e6101293660046110d3565b6104ba565b005b34801561013c57600080fd5b506003546040519081526020015b60405180910390f35b34801561015f57600080fd5b5061012e61016e3660046110f7565b6105c7565b34801561017f57600080fd5b506101ac61018e3660046110d3565b6001600160a01b039081166000908152601060205260409020541690565b6040516001600160a01b03909116815260200161014a565b3480156101d057600080fd5b506000546001600160a01b03166101ac565b3480156101ee57600080fd5b5061012e610614565b34801561020357600080fd5b5061012e610628565b34801561021857600080fd5b506101ac610675565b34801561022d57600080fd5b506103906040805161020081018252600080825260208201819052918101829052606081018290526080810182905260a0810182905260c0810182905260e08101829052610100810182905261012081018290526101408101829052610160810182905261018081018290526101a081018290526101c081018290526101e0810191909152506040805161020081018252600454815260055460208201526006549181019190915260075462ffffff8082166060840152630100000082048116608084015266010000000000008204811660a084015269010000000000000000008204811660c0840152600160601b9091041660e08201526008546001600160a01b03908116610100808401919091526009548216610120840152600a548216610140840152600b54909116610160830152600c54610180830152600d546101a0830152600e5460ff80821615156101c08501529190041615156101e082015290565b60405161014a9190611110565b6103b06103ab366004611265565b6106aa565b604080516001600160a01b0393841681529290911660208301520161014a565b3480156103dc57600080fd5b506101ac6103eb3660046110d3565b6001600160a01b039081166000908152600f60205260409020541690565b34801561041557600080fd5b5061012e610424366004611318565b610a79565b34801561043557600080fd5b506002546001600160a01b03166101ac565b34801561045357600080fd5b506101ac610b5f565b34801561046857600080fd5b5061012e610477366004611335565b610b88565b34801561048857600080fd5b506001546001600160a01b03166101ac565b3480156104a657600080fd5b5061012e6104b53660046110d3565b610d7e565b6104c2610e03565b6001600160a01b0381166104e95760405163d92e233d60e01b815260040160405180910390fd5b47600081900361050c57604051630d00db4d60e31b815260040160405180910390fd5b6000826001600160a01b03168260405160006040518083038185875af1925050503d8060008114610559576040519150601f19603f3d011682016040523d82523d6000602084013e61055e565b606091505b505090508061057f57604051620b587d60e91b815260040160405180910390fd5b826001600160a01b03167fc0819c13be868895eb93e40eaceb96de976442fa1d404e5c55f14bb65a8c489a836040516105ba91815260200190565b60405180910390a2505050565b6105cf610e03565b600380549082905560408051828152602081018490527fbade80ae0982a2d3106c4f5afa708793d20a9d6441a6440011f99e9f69ad5f3c910160405180910390a15050565b61061c610e03565b6106266000610e35565b565b3380610632610b5f565b6001600160a01b0316146106695760405163118cdaa760e01b81526001600160a01b03821660048201526024015b60405180910390fd5b61067281610e35565b50565b6000807f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c1993005b546001600160a01b031692915050565b6000806106b5610e71565b6003543410156106e557600354604051632e1932e360e11b81523460048201526024810191909152604401610660565b8615806106f0575084155b1561070e576040516308429e4760e31b815260040160405180910390fd5b600054610723906001600160a01b0316610ebb565b91506000826001600160a01b031689898989898960405160240161074c969594939291906113d5565b60408051601f198184030181529181526020820180516001600160e01b031663a6487c5360e01b17905251610781919061141e565b6000604051808303816000865af19150503d80600081146107be576040519150601f19603f3d011682016040523d82523d6000602084013e6107c3565b606091505b50509050806107e557604051630337323560e31b815260040160405180910390fd5b6001546107fa906001600160a01b0316610ebb565b6040516001600160a01b03808316602483015291935060009185169060440160408051601f198184030181529181526020820180516001600160e01b03166305a950c560e21b1790525161084e919061141e565b6000604051808303816000865af19150503d806000811461088b576040519150601f19603f3d011682016040523d82523d6000602084013e610890565b606091505b50509050806108b257604051632907f5df60e11b815260040160405180910390fd5b60025460405163389dcdfd60e11b81526001600160a01b038581169263713b9bfa926108e892899216903390600490810161144d565b600060405180830381600087803b15801561090257600080fd5b505af1158015610916573d6000803e3d6000fd5b5050506001600160a01b038086166000818152600f602090815260408083208054958a166001600160a01b031996871681179091558352601090915290208054909216179055506109643390565b6001600160a01b0316846001600160a01b0316846001600160a01b03167f127e51de72c096580e158bae19709a36a4bdb288cf99324ff92b927acbcc98448d8d8d8d8d8d6040516109ba969594939291906113d5565b60405180910390a4600354341115610a435760035460009033906109de9034611556565b604051600081818185875af1925050503d8060008114610a1a576040519150601f19603f3d011682016040523d82523d6000602084013e610a1f565b606091505b5050905080610a4157604051633c31275160e21b815260040160405180910390fd5b505b5050610a6e60017f9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f0055565b965096945050505050565b610a81610e03565b806004610a8e82826115dd565b507f3d2549b9af954233459bf94ab3c48e2856ca908682c5c2252218c0c51892b7fd9050813560208301356040840135610ace60808601606087016117b9565b610ade60a08701608088016117b9565b610aee60c0880160a089016117b9565b610b006101e089016101c08a016117d6565b610b126102008a016101e08b016117d6565b6040805198895260208901979097529587019490945262ffffff928316606087015290821660808601521660a0840152151560c0830152151560e08201526101000160405180910390a150565b6000807f237e158222e3e6968b72b9db0d8043aacf074ad9f650f0d1606b4d82ee432c0061069a565b6000610b92610ef4565b805490915060ff600160401b820416159067ffffffffffffffff16600081158015610bba5750825b905060008267ffffffffffffffff166001148015610bd75750303b155b905081158015610be5575080155b15610c035760405163f92ee8a960e01b815260040160405180910390fd5b845467ffffffffffffffff191660011785558315610c2d57845460ff60401b1916600160401b1785555b6001600160a01b038a16610c545760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b038916610c7b5760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b038816610ca25760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b038716610cc95760405163d92e233d60e01b815260040160405180910390fd5b610cd28a610f1d565b610cda610f2e565b600080546001600160a01b03808c166001600160a01b031992831617909255600180548b841690831617905560028054928a1692909116919091179055856004610d2482826115dd565b505060038b90558315610d7157845460ff60401b19168555604051600181527fc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d29060200160405180910390a15b5050505050505050505050565b610d86610e03565b7f237e158222e3e6968b72b9db0d8043aacf074ad9f650f0d1606b4d82ee432c0080546001600160a01b0319166001600160a01b0383169081178255610dca610675565b6001600160a01b03167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e2270060405160405180910390a35050565b33610e0c610675565b6001600160a01b0316146106265760405163118cdaa760e01b8152336004820152602401610660565b7f237e158222e3e6968b72b9db0d8043aacf074ad9f650f0d1606b4d82ee432c0080546001600160a01b0319168155610e6d82610f3e565b5050565b7f9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00805460011901610eb557604051633ee5aeb560e01b815260040160405180910390fd5b60029055565b6000610ec8826000610faf565b92915050565b60017f9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f0055565b6000807ff0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a00610ec8565b610f25611045565b6106728161106a565b610f36611045565b61062661109c565b7f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c19930080546001600160a01b031981166001600160a01b03848116918217845560405192169182907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e090600090a3505050565b600081471015610fdb5760405163cf47918160e01b815247600482015260248101839052604401610660565b763d602d80600a3d3981f3363d3d373d3d3d363d730000008360601b60e81c176000526e5af43d82803e903d91602b57fd5bf38360781b176020526037600983f090506001600160a01b038116610ec85760405163b06ebf3d60e01b815260040160405180910390fd5b61104d6110a4565b61062657604051631afcd79f60e31b815260040160405180910390fd5b611072611045565b6001600160a01b03811661066957604051631e4fbdf760e01b815260006004820152602401610660565b610ece611045565b60006110ae610ef4565b54600160401b900460ff16919050565b6001600160a01b038116811461067257600080fd5b6000602082840312156110e557600080fd5b81356110f0816110be565b9392505050565b60006020828403121561110957600080fd5b5035919050565b6000610200820190508251825260208301516020830152604083015160408301526060830151611147606084018262ffffff169052565b50608083015161115e608084018262ffffff169052565b5060a083015161117560a084018262ffffff169052565b5060c083015161118c60c084018262ffffff169052565b5060e08301516111a360e084018262ffffff169052565b50610100838101516001600160a01b03908116918401919091526101208085015182169084015261014080850151821690840152610160808501519091169083015261018080840151908301526101a080840151908301526101c0808401511515908301526101e0928301511515929091019190915290565b60008083601f84011261122e57600080fd5b50813567ffffffffffffffff81111561124657600080fd5b60208301915083602082850101111561125e57600080fd5b9250929050565b6000806000806000806060878903121561127e57600080fd5b863567ffffffffffffffff8082111561129657600080fd5b6112a28a838b0161121c565b909850965060208901359150808211156112bb57600080fd5b6112c78a838b0161121c565b909650945060408901359150808211156112e057600080fd5b506112ed89828a0161121c565b979a9699509497509295939492505050565b6000610200828403121561131257600080fd5b50919050565b6000610200828403121561132b57600080fd5b6110f083836112ff565b6000806000806000806102a0878903121561134f57600080fd5b863595506020870135611361816110be565b94506040870135611371816110be565b93506060870135611381816110be565b92506080870135611391816110be565b91506113a08860a089016112ff565b90509295509295509295565b81835281816020850137506000828201602090810191909152601f909101601f19169091010190565b6060815260006113e960608301888a6113ac565b82810360208401526113fc8187896113ac565b905082810360408401526114118185876113ac565b9998505050505050505050565b6000825160005b8181101561143f5760208186018101518583015201611425565b506000920191825250919050565b6001600160a01b0385811682528481166020830152831660408201528154606082015260018201546080820152600282015460a0820152600382015462ffffff80821660c0840152601882901c811660e0840152603082901c8116610100840152604882901c8116610120840152610260830191906114d96101408501828460601c1662ffffff169052565b505060048301546001600160a01b0390811661016084015260058401548116610180840152600684015481166101a08401526007840154166101c08301526008808401546101e08401526009840154610200840152600a9093015460ff8082161515610220850152931c9092161515610240909101529392505050565b81810381811115610ec857634e487b7160e01b600052601160045260246000fd5b62ffffff8116811461067257600080fd5b60008135610ec881611577565b60008135610ec8816110be565b80546001600160a01b0319166001600160a01b0392909216919091179055565b801515811461067257600080fd5b60008135610ec8816115c2565b8135815560208201356001820155604082013560028201556003810161161d61160860608501611588565b825462ffffff191662ffffff91909116178255565b61164a61162c60808501611588565b825465ffffff000000191660189190911b65ffffff00000016178255565b61167d61165960a08501611588565b825468ffffff000000000000191660309190911b68ffffff00000000000016178255565b6116b661168c60c08501611588565b82546bffffff000000000000000000191660489190911b6bffffff00000000000000000016178255565b6116e76116c560e08501611588565b82805462ffffff60601b191660609290921b62ffffff60601b16919091179055565b506117016116f86101008401611595565b600483016115a2565b61171a6117116101208401611595565b600583016115a2565b61173361172a6101408401611595565b600683016115a2565b61174c6117436101608401611595565b600783016115a2565b61018082013560088201556101a08201356009820155600a810161178a6117766101c085016115d0565b825490151560ff1660ff1991909116178255565b6117b461179a6101e085016115d0565b82805461ff00191691151560081b61ff0016919091179055565b505050565b6000602082840312156117cb57600080fd5b81356110f081611577565b6000602082840312156117e857600080fd5b81356110f0816115c256fea2646970667358221220234e15f867a49b8eb518b4e36d3fb2c92d76c73992bc617bed9c9eed2639f84e64736f6c63430008140033",
+  "deployedBytecode": "0x6080604052600436106101025760003560e01c8063a290566811610095578063d0c05a9211610064578063d0c05a9214610429578063e30c397814610447578063e6d9d1861461045c578063f1f7c6fc1461047c578063f2fde38b1461049a57600080fd5b8063a290566814610221578063b00cb6951461039d578063b2834bb1146103d0578063cef315d91461040957600080fd5b8063709bc7f3116100d1578063709bc7f3146101c4578063715018a6146101e257806379ba5097146101f75780638da5cb5b1461020c57600080fd5b8063164e68de1461010e57806346c549cc14610130578063499200db14610153578063593726b61461017357600080fd5b3661010957005b600080fd5b34801561011a57600080fd5b5061012e6101293660046110d3565b6104ba565b005b34801561013c57600080fd5b506003546040519081526020015b60405180910390f35b34801561015f57600080fd5b5061012e61016e3660046110f7565b6105c7565b34801561017f57600080fd5b506101ac61018e3660046110d3565b6001600160a01b039081166000908152601060205260409020541690565b6040516001600160a01b03909116815260200161014a565b3480156101d057600080fd5b506000546001600160a01b03166101ac565b3480156101ee57600080fd5b5061012e610614565b34801561020357600080fd5b5061012e610628565b34801561021857600080fd5b506101ac610675565b34801561022d57600080fd5b506103906040805161020081018252600080825260208201819052918101829052606081018290526080810182905260a0810182905260c0810182905260e08101829052610100810182905261012081018290526101408101829052610160810182905261018081018290526101a081018290526101c081018290526101e0810191909152506040805161020081018252600454815260055460208201526006549181019190915260075462ffffff8082166060840152630100000082048116608084015266010000000000008204811660a084015269010000000000000000008204811660c0840152600160601b9091041660e08201526008546001600160a01b03908116610100808401919091526009548216610120840152600a548216610140840152600b54909116610160830152600c54610180830152600d546101a0830152600e5460ff80821615156101c08501529190041615156101e082015290565b60405161014a9190611110565b6103b06103ab366004611265565b6106aa565b604080516001600160a01b0393841681529290911660208301520161014a565b3480156103dc57600080fd5b506101ac6103eb3660046110d3565b6001600160a01b039081166000908152600f60205260409020541690565b34801561041557600080fd5b5061012e610424366004611318565b610a79565b34801561043557600080fd5b506002546001600160a01b03166101ac565b34801561045357600080fd5b506101ac610b5f565b34801561046857600080fd5b5061012e610477366004611335565b610b88565b34801561048857600080fd5b506001546001600160a01b03166101ac565b3480156104a657600080fd5b5061012e6104b53660046110d3565b610d7e565b6104c2610e03565b6001600160a01b0381166104e95760405163d92e233d60e01b815260040160405180910390fd5b47600081900361050c57604051630d00db4d60e31b815260040160405180910390fd5b6000826001600160a01b03168260405160006040518083038185875af1925050503d8060008114610559576040519150601f19603f3d011682016040523d82523d6000602084013e61055e565b606091505b505090508061057f57604051620b587d60e91b815260040160405180910390fd5b826001600160a01b03167fc0819c13be868895eb93e40eaceb96de976442fa1d404e5c55f14bb65a8c489a836040516105ba91815260200190565b60405180910390a2505050565b6105cf610e03565b600380549082905560408051828152602081018490527fbade80ae0982a2d3106c4f5afa708793d20a9d6441a6440011f99e9f69ad5f3c910160405180910390a15050565b61061c610e03565b6106266000610e35565b565b3380610632610b5f565b6001600160a01b0316146106695760405163118cdaa760e01b81526001600160a01b03821660048201526024015b60405180910390fd5b61067281610e35565b50565b6000807f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c1993005b546001600160a01b031692915050565b6000806106b5610e71565b6003543410156106e557600354604051632e1932e360e11b81523460048201526024810191909152604401610660565b8615806106f0575084155b1561070e576040516308429e4760e31b815260040160405180910390fd5b600054610723906001600160a01b0316610ebb565b91506000826001600160a01b031689898989898960405160240161074c969594939291906113d5565b60408051601f198184030181529181526020820180516001600160e01b031663a6487c5360e01b17905251610781919061141e565b6000604051808303816000865af19150503d80600081146107be576040519150601f19603f3d011682016040523d82523d6000602084013e6107c3565b606091505b50509050806107e557604051630337323560e31b815260040160405180910390fd5b6001546107fa906001600160a01b0316610ebb565b6040516001600160a01b03808316602483015291935060009185169060440160408051601f198184030181529181526020820180516001600160e01b03166305a950c560e21b1790525161084e919061141e565b6000604051808303816000865af19150503d806000811461088b576040519150601f19603f3d011682016040523d82523d6000602084013e610890565b606091505b50509050806108b257604051632907f5df60e11b815260040160405180910390fd5b60025460405163389dcdfd60e11b81526001600160a01b038581169263713b9bfa926108e892899216903390600490810161144d565b600060405180830381600087803b15801561090257600080fd5b505af1158015610916573d6000803e3d6000fd5b5050506001600160a01b038086166000818152600f602090815260408083208054958a166001600160a01b031996871681179091558352601090915290208054909216179055506109643390565b6001600160a01b0316846001600160a01b0316846001600160a01b03167f127e51de72c096580e158bae19709a36a4bdb288cf99324ff92b927acbcc98448d8d8d8d8d8d6040516109ba969594939291906113d5565b60405180910390a4600354341115610a435760035460009033906109de9034611556565b604051600081818185875af1925050503d8060008114610a1a576040519150601f19603f3d011682016040523d82523d6000602084013e610a1f565b606091505b5050905080610a4157604051633c31275160e21b815260040160405180910390fd5b505b5050610a6e60017f9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f0055565b965096945050505050565b610a81610e03565b806004610a8e82826115dd565b507f3d2549b9af954233459bf94ab3c48e2856ca908682c5c2252218c0c51892b7fd9050813560208301356040840135610ace60808601606087016117b9565b610ade60a08701608088016117b9565b610aee60c0880160a089016117b9565b610b006101e089016101c08a016117d6565b610b126102008a016101e08b016117d6565b6040805198895260208901979097529587019490945262ffffff928316606087015290821660808601521660a0840152151560c0830152151560e08201526101000160405180910390a150565b6000807f237e158222e3e6968b72b9db0d8043aacf074ad9f650f0d1606b4d82ee432c0061069a565b6000610b92610ef4565b805490915060ff600160401b820416159067ffffffffffffffff16600081158015610bba5750825b905060008267ffffffffffffffff166001148015610bd75750303b155b905081158015610be5575080155b15610c035760405163f92ee8a960e01b815260040160405180910390fd5b845467ffffffffffffffff191660011785558315610c2d57845460ff60401b1916600160401b1785555b6001600160a01b038a16610c545760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b038916610c7b5760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b038816610ca25760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b038716610cc95760405163d92e233d60e01b815260040160405180910390fd5b610cd28a610f1d565b610cda610f2e565b600080546001600160a01b03808c166001600160a01b031992831617909255600180548b841690831617905560028054928a1692909116919091179055856004610d2482826115dd565b505060038b90558315610d7157845460ff60401b19168555604051600181527fc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d29060200160405180910390a15b5050505050505050505050565b610d86610e03565b7f237e158222e3e6968b72b9db0d8043aacf074ad9f650f0d1606b4d82ee432c0080546001600160a01b0319166001600160a01b0383169081178255610dca610675565b6001600160a01b03167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e2270060405160405180910390a35050565b33610e0c610675565b6001600160a01b0316146106265760405163118cdaa760e01b8152336004820152602401610660565b7f237e158222e3e6968b72b9db0d8043aacf074ad9f650f0d1606b4d82ee432c0080546001600160a01b0319168155610e6d82610f3e565b5050565b7f9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f00805460011901610eb557604051633ee5aeb560e01b815260040160405180910390fd5b60029055565b6000610ec8826000610faf565b92915050565b60017f9b779b17422d0df92223018b32b4d1fa46e071723d6817e2486d003becc55f0055565b6000807ff0c57e16840df040f15088dc2f81fe391c3923bec73e23a9662efc9c229c6a00610ec8565b610f25611045565b6106728161106a565b610f36611045565b61062661109c565b7f9016d09d72d40fdae2fd8ceac6b6234c7706214fd39c1cd1e609a0528c19930080546001600160a01b031981166001600160a01b03848116918217845560405192169182907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e090600090a3505050565b600081471015610fdb5760405163cf47918160e01b815247600482015260248101839052604401610660565b763d602d80600a3d3981f3363d3d373d3d3d363d730000008360601b60e81c176000526e5af43d82803e903d91602b57fd5bf38360781b176020526037600983f090506001600160a01b038116610ec85760405163b06ebf3d60e01b815260040160405180910390fd5b61104d6110a4565b61062657604051631afcd79f60e31b815260040160405180910390fd5b611072611045565b6001600160a01b03811661066957604051631e4fbdf760e01b815260006004820152602401610660565b610ece611045565b60006110ae610ef4565b54600160401b900460ff16919050565b6001600160a01b038116811461067257600080fd5b6000602082840312156110e557600080fd5b81356110f0816110be565b9392505050565b60006020828403121561110957600080fd5b5035919050565b6000610200820190508251825260208301516020830152604083015160408301526060830151611147606084018262ffffff169052565b50608083015161115e608084018262ffffff169052565b5060a083015161117560a084018262ffffff169052565b5060c083015161118c60c084018262ffffff169052565b5060e08301516111a360e084018262ffffff169052565b50610100838101516001600160a01b03908116918401919091526101208085015182169084015261014080850151821690840152610160808501519091169083015261018080840151908301526101a080840151908301526101c0808401511515908301526101e0928301511515929091019190915290565b60008083601f84011261122e57600080fd5b50813567ffffffffffffffff81111561124657600080fd5b60208301915083602082850101111561125e57600080fd5b9250929050565b6000806000806000806060878903121561127e57600080fd5b863567ffffffffffffffff8082111561129657600080fd5b6112a28a838b0161121c565b909850965060208901359150808211156112bb57600080fd5b6112c78a838b0161121c565b909650945060408901359150808211156112e057600080fd5b506112ed89828a0161121c565b979a9699509497509295939492505050565b6000610200828403121561131257600080fd5b50919050565b6000610200828403121561132b57600080fd5b6110f083836112ff565b6000806000806000806102a0878903121561134f57600080fd5b863595506020870135611361816110be565b94506040870135611371816110be565b93506060870135611381816110be565b92506080870135611391816110be565b91506113a08860a089016112ff565b90509295509295509295565b81835281816020850137506000828201602090810191909152601f909101601f19169091010190565b6060815260006113e960608301888a6113ac565b82810360208401526113fc8187896113ac565b905082810360408401526114118185876113ac565b9998505050505050505050565b6000825160005b8181101561143f5760208186018101518583015201611425565b506000920191825250919050565b6001600160a01b0385811682528481166020830152831660408201528154606082015260018201546080820152600282015460a0820152600382015462ffffff80821660c0840152601882901c811660e0840152603082901c8116610100840152604882901c8116610120840152610260830191906114d96101408501828460601c1662ffffff169052565b505060048301546001600160a01b0390811661016084015260058401548116610180840152600684015481166101a08401526007840154166101c08301526008808401546101e08401526009840154610200840152600a9093015460ff8082161515610220850152931c9092161515610240909101529392505050565b81810381811115610ec857634e487b7160e01b600052601160045260246000fd5b62ffffff8116811461067257600080fd5b60008135610ec881611577565b60008135610ec8816110be565b80546001600160a01b0319166001600160a01b0392909216919091179055565b801515811461067257600080fd5b60008135610ec8816115c2565b8135815560208201356001820155604082013560028201556003810161161d61160860608501611588565b825462ffffff191662ffffff91909116178255565b61164a61162c60808501611588565b825465ffffff000000191660189190911b65ffffff00000016178255565b61167d61165960a08501611588565b825468ffffff000000000000191660309190911b68ffffff00000000000016178255565b6116b661168c60c08501611588565b82546bffffff000000000000000000191660489190911b6bffffff00000000000000000016178255565b6116e76116c560e08501611588565b82805462ffffff60601b191660609290921b62ffffff60601b16919091179055565b506117016116f86101008401611595565b600483016115a2565b61171a6117116101208401611595565b600583016115a2565b61173361172a6101408401611595565b600683016115a2565b61174c6117436101608401611595565b600783016115a2565b61018082013560088201556101a08201356009820155600a810161178a6117766101c085016115d0565b825490151560ff1660ff1991909116178255565b6117b461179a6101e085016115d0565b82805461ff00191691151560081b61ff0016919091179055565b505050565b6000602082840312156117cb57600080fd5b81356110f081611577565b6000602082840312156117e857600080fd5b81356110f0816115c256fea2646970667358221220234e15f867a49b8eb518b4e36d3fb2c92d76c73992bc617bed9c9eed2639f84e64736f6c63430008140033",
+  "devdoc": {
+    "details": "Implements minimal proxy pattern for gas-efficient deployment",
+    "errors": {
+      "FailedDeployment()": [
+        {
+          "details": "The deployment failed."
+        }
+      ],
+      "InsufficientBalance(uint256,uint256)": [
+        {
+          "details": "The ETH balance of the account is not enough to perform the operation."
+        }
+      ],
+      "InsufficientDeploymentFee(uint256,uint256)": [
+        {
+          "params": {
+            "provided": "The amount of ETH provided",
+            "required": "The required deployment fee"
+          }
+        }
+      ],
+      "InvalidInitialization()": [
+        {
+          "details": "The contract is already initialized."
+        }
+      ],
+      "NotInitializing()": [
+        {
+          "details": "The contract is not initializing."
+        }
+      ],
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ],
+      "ReentrancyGuardReentrantCall()": [
+        {
+          "details": "Unauthorized reentrant call."
+        }
+      ]
+    },
+    "events": {
+      "BondingCurveSystemDeployed(address,address,address,string,string,string)": {
+        "params": {
+          "bondingCurveAddress": "The address of the deployed bonding curve",
+          "name": "Token name",
+          "owner": "The address that will own both contracts",
+          "symbol": "Token symbol",
+          "tokenAddress": "The address of the deployed token",
+          "tokenMetadataURL": "URL for token metadata"
+        }
+      },
+      "DeploymentFeeUpdated(uint256,uint256)": {
+        "params": {
+          "newFee": "New fee amount",
+          "oldFee": "Previous fee amount"
+        }
+      },
+      "FeesWithdrawn(address,uint256)": {
+        "params": {
+          "amount": "Amount withdrawn",
+          "recipient": "Address receiving the fees"
+        }
+      },
+      "Initialized(uint64)": {
+        "details": "Triggered when the contract has been initialized or reinitialized."
+      }
+    },
+    "kind": "dev",
+    "methods": {
+      "acceptOwnership()": {
+        "details": "The new owner accepts the ownership transfer."
+      },
+      "constructor": {
+        "details": "Constructor is disabled since this contract is meant to be used behind a proxy"
+      },
+      "deployBondingCurveSystem(string,string,string)": {
+        "params": {
+          "name": "Token name",
+          "symbol": "Token symbol",
+          "tokenMetadataURL": "URL for token metadata"
+        },
+        "returns": {
+          "bondingCurveAddress": "Address of the deployed bonding curve",
+          "tokenAddress": "Address of the deployed token contract"
+        }
+      },
+      "getBondingCurveForToken(address)": {
+        "params": {
+          "token": "The token address to query"
+        },
+        "returns": {
+          "_0": "The associated bonding curve address"
+        }
+      },
+      "getBondingCurveImplementation()": {
+        "returns": {
+          "_0": "Address of the bonding curve implementation contract"
+        }
+      },
+      "getDeploymentFee()": {
+        "returns": {
+          "_0": "Current fee amount in wei"
+        }
+      },
+      "getLockContract()": {
+        "returns": {
+          "_0": "Address of the LP NFT lock contract"
+        }
+      },
+      "getTokenForBondingCurve(address)": {
+        "params": {
+          "bondingCurve": "The bonding curve address to query"
+        },
+        "returns": {
+          "_0": "The associated token address"
+        }
+      },
+      "getTokenImplementation()": {
+        "returns": {
+          "_0": "Address of the token implementation contract"
+        }
+      },
+      "initialize(uint256,address,address,address,address,(uint256,uint256,uint256,uint24,uint24,uint24,uint24,uint24,address,address,address,address,uint256,uint256,bool,bool))": {
+        "params": {
+          "bondingCurveImpl": "Address of the bonding curve implementation",
+          "lockContract": "Address of the LP NFT lock contract",
+          "owner": "Address that will own the factory",
+          "tokenImpl": "Address of the token implementation"
+        }
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "pendingOwner()": {
+        "details": "Returns the address of the pending owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner. Setting `newOwner` to the zero address is allowed; this can be used to cancel an initiated ownership transfer."
+      },
+      "updateDeploymentFee(uint256)": {
+        "params": {
+          "newFee": "New fee amount in wei"
+        }
+      },
+      "withdrawFees(address)": {
+        "params": {
+          "recipient": "Address to receive the fees"
+        }
+      }
+    },
+    "title": "Factory",
+    "version": 1
+  },
+  "userdoc": {
+    "errors": {
+      "InitializationFailed()": [
+        {
+          "notice": "Thrown when initialization fails"
+        }
+      ],
+      "InsufficientDeploymentFee(uint256,uint256)": [
+        {
+          "notice": "Thrown when deployment fee is insufficient"
+        }
+      ],
+      "InvalidDeploymentParameters()": [
+        {
+          "notice": "Thrown when deployment parameters are invalid"
+        }
+      ],
+      "RefundFailed()": [
+        {
+          "notice": "Thrown when deployment extra fees refund fails"
+        }
+      ],
+      "TokenMintingFailed()": [
+        {
+          "notice": "Thrown when deployment minting fails"
+        }
+      ],
+      "Unauthorized()": [
+        {
+          "notice": "Thrown when caller is not authorized"
+        }
+      ],
+      "ZeroAddress()": [
+        {
+          "notice": "Thrown when an address parameter is zero"
+        }
+      ]
+    },
+    "events": {
+      "BondingCurveSystemDeployed(address,address,address,string,string,string)": {
+        "notice": "Emitted when a new bonding curve system is deployed"
+      },
+      "DeploymentFeeUpdated(uint256,uint256)": {
+        "notice": "Emitted when deployment fee is updated"
+      },
+      "FeesWithdrawn(address,uint256)": {
+        "notice": "Emitted when fees are withdrawn"
+      }
+    },
+    "kind": "user",
+    "methods": {
+      "deployBondingCurveSystem(string,string,string)": {
+        "notice": "Deploy a complete bonding curve system (token + bonding curve)"
+      },
+      "getBondingCurveForToken(address)": {
+        "notice": "Get the bonding curve address associated with a token"
+      },
+      "getBondingCurveImplementation()": {
+        "notice": "Get the bonding curve implementation address"
+      },
+      "getDeploymentFee()": {
+        "notice": "Get the current deployment fee"
+      },
+      "getLockContract()": {
+        "notice": "Get the LP NFT lock contract address"
+      },
+      "getTokenForBondingCurve(address)": {
+        "notice": "Get the token address associated with a bonding curve"
+      },
+      "getTokenImplementation()": {
+        "notice": "Get the token implementation address"
+      },
+      "initialize(uint256,address,address,address,address,(uint256,uint256,uint256,uint24,uint24,uint24,uint24,uint24,address,address,address,address,uint256,uint256,bool,bool))": {
+        "notice": "Initialize the factory contract"
+      },
+      "updateDeploymentFee(uint256)": {
+        "notice": "Update the deployment fee"
+      },
+      "withdrawFees(address)": {
+        "notice": "Withdraw collected fees"
+      }
+    },
+    "notice": "Factory contract for deploying bonding curve systems",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 7102,
+        "contract": "contracts/Factory.sol:Factory",
+        "label": "tokenImplementation",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 7104,
+        "contract": "contracts/Factory.sol:Factory",
+        "label": "bondingCurveImplementation",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 7106,
+        "contract": "contracts/Factory.sol:Factory",
+        "label": "lockContract",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_address"
+      },
+      {
+        "astId": 7108,
+        "contract": "contracts/Factory.sol:Factory",
+        "label": "deploymentFee",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 7111,
+        "contract": "contracts/Factory.sol:Factory",
+        "label": "settings",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_struct(BondingCurveSettings)7821_storage"
+      },
+      {
+        "astId": 7115,
+        "contract": "contracts/Factory.sol:Factory",
+        "label": "tokenToBondingCurve",
+        "offset": 0,
+        "slot": "15",
+        "type": "t_mapping(t_address,t_address)"
+      },
+      {
+        "astId": 7119,
+        "contract": "contracts/Factory.sol:Factory",
+        "label": "bondingCurveToToken",
+        "offset": 0,
+        "slot": "16",
+        "type": "t_mapping(t_address,t_address)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_mapping(t_address,t_address)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => address)",
+        "numberOfBytes": "32",
+        "value": "t_address"
+      },
+      "t_struct(BondingCurveSettings)7821_storage": {
+        "encoding": "inplace",
+        "label": "struct IFactory.BondingCurveSettings",
+        "members": [
+          {
+            "astId": 7790,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "virtualEth",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 7792,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "bondingTarget",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 7794,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "minContribution",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 7796,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "poolFee",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_uint24"
+          },
+          {
+            "astId": 7798,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "sellAdminFee",
+            "offset": 3,
+            "slot": "3",
+            "type": "t_uint24"
+          },
+          {
+            "astId": 7800,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "sellOwnerFee",
+            "offset": 6,
+            "slot": "3",
+            "type": "t_uint24"
+          },
+          {
+            "astId": 7802,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "buyFee",
+            "offset": 9,
+            "slot": "3",
+            "type": "t_uint24"
+          },
+          {
+            "astId": 7804,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "graduateFee",
+            "offset": 12,
+            "slot": "3",
+            "type": "t_uint24"
+          },
+          {
+            "astId": 7806,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "uniswapV3Factory",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_address"
+          },
+          {
+            "astId": 7808,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "positionManager",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_address"
+          },
+          {
+            "astId": 7810,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "weth",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_address"
+          },
+          {
+            "astId": 7812,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "feeTo",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_address"
+          },
+          {
+            "astId": 7814,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "creatorFee",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 7816,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "adminFee",
+            "offset": 0,
+            "slot": "9",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 7818,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "isAdminFeeEnabled",
+            "offset": 0,
+            "slot": "10",
+            "type": "t_bool"
+          },
+          {
+            "astId": 7820,
+            "contract": "contracts/Factory.sol:Factory",
+            "label": "isCreatorFeeEnabled",
+            "offset": 1,
+            "slot": "10",
+            "type": "t_bool"
+          }
+        ],
+        "numberOfBytes": "352"
+      },
+      "t_uint24": {
+        "encoding": "inplace",
+        "label": "uint24",
+        "numberOfBytes": "3"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
